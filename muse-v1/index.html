@@ -107,6 +107,19 @@ body{background:#fcfbf8;color:#272523}
  .company-hero-footer{background:#ece7df;color:#665c51;text-shadow:none;padding:13px 22px}
  .company-hero-footer span:last-child{background:none;color:#74675c}
 }
+
+/* 2026-11-29 — book covers on the library cards + 5-book grid */
+.book-cover{display:block;width:100%;height:auto;margin:0 0 26px}
+@media(min-width:1101px){.book-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1100px){.book-card:nth-child(5){border-left:1px solid var(--line)}}
+
+/* Header GC monogram (2026-11-29): replaces the coin and wordmark, no box */
+.site-header .brand-logo{display:flex;align-items:center;height:48px;padding:0;background:none}
+.site-header .brand-logo img{width:auto;height:44px;max-width:none}
+@media(max-width:720px){
+  .site-header .brand-logo{height:44px}
+  .site-header .brand-logo img{height:36px}
+}
 </style>
   
   
@@ -121,7 +134,7 @@ body{background:#fcfbf8;color:#272523}
   <a class="skip" href="#main">Skip to content</a>
   <div class="announcement">TRUE STORIES. NOTHING MADE UP.</div>
   <header class="site-header">
-    <a href="#home" class="brand-logo" aria-label="Grim Chronicles home"><img src="assets/logo-header.svg" width="2172" height="724" alt="Grim Chronicles official logo"></a>
+    <a href="#home" class="brand-logo" aria-label="Grim Chronicles home"><img src="assets/gc-monogram-header.svg" width="44" height="44" alt="Grim Chronicles GC monogram" decoding="async"></a>
     <nav id="navigation" aria-label="Main navigation"><a href="#departments">Explore</a><a href="#books">Books</a><a href="#collection">CHRONICLES</a><a href="#vaults">Case files</a><a href="#company">Our story</a></nav>
     <a href="https://grimchroniclesofficial.com" class="header-shop" target="_blank" rel="noopener">Visit the store</a>
     <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
@@ -142,11 +155,12 @@ body{background:#fcfbf8;color:#272523}
       </div>
     </section>
 
-    <section class="books section" id="books"><div class="section-heading"><div><p class="eyebrow">GRIM CHRONICLES · THE BOOKS</p><h2>The stories<br><em>come first.</em></h2></div><p>Discover the Grim Chronicles library. Available on Amazon in eBook and paperback editions.</p></div><div class="library-feature"><figure><img src="assets/dept-books.svg" width="1536" height="1024" alt="Open pages and clothbound books in an architectural reading space" loading="lazy"><figcaption>THE GRIM CHRONICLES LIBRARY</figcaption></figure><div><p class="eyebrow">BOOKS ARE WHERE THE STORY BEGINS</p><h2>A shelf full of<br><em>possibility.</em></h2><p>Open a book and step into a true story. The Grim Chronicles library brings together Mary Celeste, SS Baychimo, Smalls Lighthouse, and Carroll A. Deering.</p><p>Choose your next read in eBook or paperback.</p><a class="button gold" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Browse the books on Amazon</a></div></div><div class="book-grid">
-      <article class="book-card"><p class="eyebrow">THE ATLANTIC CROSSING</p><h3>Mary<br>Celeste</h3><p>A true story from the Grim Chronicles library.</p><div class="edition-prices"><span>eBook <b>$9.99</b></span><span>Paperback <b>$11.99</b></span></div><a class="text-link" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Find on Amazon</a></article>
-      <article class="book-card"><p class="eyebrow">THE ARCTIC CHAPTER</p><h3>SS<br>Baychimo</h3><p>A true story from the Grim Chronicles library.</p><div class="edition-prices"><span>eBook <b>$9.99</b></span><span>Paperback <b>$11.99</b></span></div><a class="text-link" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Find on Amazon</a></article>
-      <article class="book-card"><p class="eyebrow">SMALLS LIGHTHOUSE</p><h3>The Third<br>Keeper</h3><p>A true story from the Grim Chronicles library.</p><div class="edition-prices"><span>eBook <b>$9.99</b></span><span>Paperback <b>$11.99</b></span></div><a class="text-link" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Find on Amazon</a></article>
-      <article class="book-card"><p class="eyebrow">CARROLL A. DEERING</p><h3>The Table<br>Was Set</h3><p>A true story from the Grim Chronicles library.</p><div class="edition-prices"><span>eBook <b>$9.99</b></span><span>Paperback <b>$11.99</b></span></div><a class="text-link" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Find on Amazon</a></article>
+    <section class="books section" id="books"><div class="section-heading"><div><p class="eyebrow">GRIM CHRONICLES · THE BOOKS</p><h2>The stories<br><em>come first.</em></h2></div><p>Discover the Grim Chronicles library. Available on Amazon in eBook and paperback editions.</p></div><div class="library-feature"><figure><img src="assets/dept-books.svg" width="1536" height="1024" alt="Open pages and clothbound books in an architectural reading space" loading="lazy"><figcaption>THE GRIM CHRONICLES LIBRARY</figcaption></figure><div><p class="eyebrow">BOOKS ARE WHERE THE STORY BEGINS</p><h2>A shelf full of<br><em>possibility.</em></h2><p>Open a book and step into a true story. The Grim Chronicles library brings together Mary Celeste, SS Baychimo, Smalls Lighthouse, Carroll A. Deering, and No Bones.</p><p>Choose your next read in eBook or paperback.</p><a class="button gold" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Browse the books on Amazon</a></div></div><div class="book-grid">
+      <article class="book-card"><img class="book-cover" src="assets/cover-mary.svg" width="760" height="1216" alt="Mary Celeste book cover" loading="lazy"><p class="eyebrow">THE ATLANTIC CROSSING</p><h3>Mary<br>Celeste</h3><p>A true story from the Grim Chronicles library.</p><div class="edition-prices"><span>eBook <b>$9.99</b></span><span>Paperback <b>$11.99</b></span></div><a class="text-link" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Find on Amazon</a></article>
+      <article class="book-card"><img class="book-cover" src="assets/cover-baychimo.svg" width="760" height="1216" alt="SS Baychimo — Written Off book cover" loading="lazy"><p class="eyebrow">THE ARCTIC CHAPTER</p><h3>SS<br>Baychimo</h3><p>A true story from the Grim Chronicles library.</p><div class="edition-prices"><span>eBook <b>$9.99</b></span><span>Paperback <b>$11.99</b></span></div><a class="text-link" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Find on Amazon</a></article>
+      <article class="book-card"><img class="book-cover" src="assets/cover-smalls.svg" width="760" height="1216" alt="The Third Keeper — Smalls Lighthouse book cover" loading="lazy"><p class="eyebrow">SMALLS LIGHTHOUSE</p><h3>The Third<br>Keeper</h3><p>A true story from the Grim Chronicles library.</p><div class="edition-prices"><span>eBook <b>$9.99</b></span><span>Paperback <b>$11.99</b></span></div><a class="text-link" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Find on Amazon</a></article>
+      <article class="book-card"><img class="book-cover" src="assets/cover-deering.svg" width="760" height="1216" alt="The Table Was Set — Carroll A. Deering book cover" loading="lazy"><p class="eyebrow">CARROLL A. DEERING</p><h3>The Table<br>Was Set</h3><p>A true story from the Grim Chronicles library.</p><div class="edition-prices"><span>eBook <b>$9.99</b></span><span>Paperback <b>$11.99</b></span></div><a class="text-link" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Find on Amazon</a></article>
+      <article class="book-card"><img class="book-cover" src="assets/cover-nobones.svg" width="760" height="1216" alt="No Bones book cover" loading="lazy"><p class="eyebrow">THE SODDER CHILDREN</p><h3>No<br>Bones</h3><p>A true story from the Grim Chronicles library.</p><div class="edition-prices"><span>eBook <b>$9.99</b></span><span>Hardcover <b>$21.99</b></span></div><a class="text-link" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Find on Amazon</a></article>
     </div></section>
 
     <section class="clothing-department-intro section"><div><p class="eyebrow">MEET THE CLOTHING LINE</p><h2>And then,<br><em>make it yours.</em></h2></div><div><p>CHRONICLES is one expression of our world. Explore the official clothing, headwear, and accessories—each with a signature of its own.</p><a class="text-link" href="#collection">Go straight to the clothing</a></div></section>
