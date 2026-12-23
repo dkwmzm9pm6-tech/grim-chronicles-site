@@ -123,6 +123,14 @@ body{background:#fcfbf8;color:#272523}
 
 /* Footer GC monogram (2026-12-02): the GC monogram is the brand signature — replaces the coin wordmark in the footer */
 .site-footer .footer-brand img{width:auto;height:72px;background:none;padding:0}
+
+/* Mobile scroll + catalog fix (2026-12-19): the departments showcase (.experience) was a 300svh scroll-pinned stage — on phones it stayed stuck under the header for ~3 screen-heights of swiping, which felt like the page resisting right below the hero. On small screens it now flows as a normal stacked section. Desktop choreography is unchanged. */
+@media(max-width:720px){
+.experience{height:auto!important}
+.experience-stage{position:relative!important;top:auto!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.experience-scene{position:relative!important;inset:auto!important;opacity:1!important;transform:none!important;pointer-events:auto!important;min-height:0!important}
+.experience-controls,.experience-progress{display:none!important}
+}
 </style>
   
   
@@ -228,7 +236,7 @@ const empty=document.querySelector('#empty-state');
 const filters=[...document.querySelectorAll('[data-filter]')];
 const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
 const productUrl=product=>`https://grimchroniclesofficial.com/b/${product.path}`;
-const imageUrl=product=>product.image.startsWith('data:')?product.image:`official/products/${product.image}`;
+const imageUrl=product=>product.image;
 let category='all';
 const featuredOrder=['ufo-polo','medallion-polo','medallion-hoodie','topmark-tee','dictionary-tee','stealth-tee','sleeve-hits','ufo-back-sweater','ufo-dad-hat','cuffed-beanie','eco-tote','embroidered-patch','chronicles-mug','coin-sticker'];
 function renderCatalog(){
@@ -239,7 +247,7 @@ function renderCatalog(){
   for(const product of products){
     const article=document.createElement('article');article.className='product-card';
     const button=document.createElement('button');button.type='button';button.className='product-photo';button.setAttribute('aria-label',`View ${product.name} details`);
-    const img=document.createElement('img');img.src=imageUrl(product);img.alt=`Official CHRONICLES ${product.name}`;img.width=1000;img.height=1000;img.loading='lazy';
+    const img=document.createElement('img');const imgUrl=imageUrl(product);img.onerror=()=>{if(img.dataset.retry||imgUrl.startsWith('data:'))return;img.dataset.retry='1';setTimeout(()=>{img.src=imgUrl+'?retry=1';},600);};img.src=imgUrl;img.alt=`Official CHRONICLES ${product.name}`;img.width=1000;img.height=1000;img.loading='lazy';
     const preview=document.createElement('span');preview.className='product-preview';preview.textContent='VIEW DETAILS';button.append(img,preview);button.addEventListener('click',()=>openProduct(product,button));
     const info=document.createElement('div');info.className='product-info';
     const label=document.createElement('p');label.className='category';label.textContent=`CHRONICLES / ${product.category}`;
@@ -290,12 +298,13 @@ renderCatalog();
   let queued=false,active=-1;
   const clamp=(v,min=0,max=1)=>Math.max(min,Math.min(max,v));
   function setScene(index){
+    const staticMode=reduced.matches||window.innerWidth<=720;
     if(index===active)return;
     active=index;
     scenes.forEach((scene,i)=>{
       scene.classList.toggle('active',i===index);
-      scene.inert=!reduced.matches&&i!==index;
-      if(reduced.matches)scene.removeAttribute('aria-hidden');else scene.setAttribute('aria-hidden',String(i!==index));
+      scene.inert=!staticMode&&i!==index;
+      if(staticMode)scene.removeAttribute('aria-hidden');else scene.setAttribute('aria-hidden',String(i!==index));
     });
     sceneButtons.forEach((button,i)=>button.setAttribute('aria-current',String(i===index)));
   }
@@ -317,7 +326,7 @@ renderCatalog();
     const index=Math.min(2,Math.floor(p*3));
     setScene(index);
     progress.style.transform=`scaleX(${p})`;
-    if(rect.bottom>0&&rect.top<window.innerHeight){
+    if(!mobile&&rect.bottom>0&&rect.top<window.innerHeight){
       const local=(p*3)%1;
       const img=scenes[index].querySelector('img');
       const tilt=mobile?0:-5+local*8;
