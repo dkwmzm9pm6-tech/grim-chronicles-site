@@ -208,7 +208,7 @@ body{background:#fcfbf8;color:#272523}
 .trap-grid .book-card .eyebrow{margin-bottom:22px}
 @media(max-width:720px){.trap-grid .book-card h3{font-size:24px;min-height:56px}.book-doors{gap:14px}}
 </style>
-<section class="books section" id="books"><div class="section-heading"><div><p class="eyebrow">THE BOOKS</p><h2>The stories<br><em>come first.</em></h2></div><p>Two houses, one shelf. Grim Chronicles tells true stories — on Amazon. Trap House Reads writes fiction — in bookstores worldwide. Pick a cover and go straight to the book.</p></div><div class="book-doors"><a class="button gold" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Grim Chronicles — on Amazon</a><a class="button" href="books/#trap-house-reads">Trap House Reads — worldwide stores</a></div><div class="start-path" id="start-here"><p class="start-path-label">NEW HERE? FOLLOW THE PATH — THREE STEPS, NO GUESSING</p><ol>
+<div class="amazon-door"><p class="amazon-door-label">GRIM CHRONICLES · TRUE STORIES, ON AMAZON</p><a class="button gold amazon-door-btn" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Grim Chronicles on Amazon</a><p class="amazon-door-note">Every case, one shelf — the complete Grim Chronicles library lives on Amazon.</p></div><section class="books section" id="books"><div class="section-heading"><div><p class="eyebrow">THE BOOKS</p><h2>The stories<br><em>come first.</em></h2></div><p>Two houses, one shelf. Grim Chronicles tells true stories — on Amazon. Trap House Reads writes fiction — in bookstores worldwide. Pick a cover and go straight to the book.</p></div><div class="book-doors"><a class="button" href="books/#trap-house-reads">Trap House Reads — worldwide stores</a></div><div class="start-path" id="start-here"><p class="start-path-label">NEW HERE? FOLLOW THE PATH — THREE STEPS, NO GUESSING</p><ol>
 <li><span class="sp-step">STEP 1 · START HERE</span><h3>The Third Keeper</h3><p>The channel's best-ranked case. Two lighthouse keepers trapped on a rock with a dead man — and no way off.</p><a class="button gold" href="https://www.amazon.com/dp/B0HS3MLDD7" target="_blank" rel="noopener">Read it on Amazon · $11.99</a></li>
 <li><span class="sp-step">STEP 2 · NEXT CASE</span><h3>Mary Celeste</h3><p>The most famous ghost ship in history — found sailing with her table set, and nobody aboard.</p><a class="button" href="https://www.amazon.com/dp/B0HR2T15WG" target="_blank" rel="noopener">Read it on Amazon · from $9.99</a></li>
 <li><span class="sp-step">STEP 3 · GO DEEPER</span><h3>The Case Files Vaults</h3><p>Read the book, then open the file — the dossier behind every case: documents, timelines, evidence.</p><a class="button" href="#vaults">Open the vaults</a></li>
@@ -399,7 +399,7 @@ renderCatalog();
   reduced.addEventListener('change',configure);
   configure();
   requestAnimationFrame(()=>document.documentElement.classList.add('entry-ready'));
-  const targets=document.querySelectorAll('.section-heading,.book-card,.vault-intro,.vault-list,.company>div,.free-file>.eyebrow,.free-file>h2,.questions>div,.footer-main');
+  const targets=[...document.querySelectorAll('.section-heading,.book-card,.vault-intro,.vault-list,.company>div,.free-file>.eyebrow,.free-file>h2,.questions>div,.footer-main')].filter(el=>!el.closest('#books'));
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.1,rootMargin:'0px 0px -20px 0px'});
     targets.forEach(el=>{el.classList.add('reveal-item');observer.observe(el);});
@@ -477,6 +477,13 @@ renderCatalog();
 .see-more-row{margin:34px 0 6px}
 .back-home{margin-top:56px}
 .books-page [id]{scroll-margin-top:110px}
+/* === Refinement 2026-12-23: Amazon door above the books + the books rail sits still === */
+.amazon-door{background:#f1eeea;border-top:1px solid #88816433;text-align:center;padding:70px 22px 0}
+.amazon-door-label{font-size:10px;letter-spacing:.18em;color:#8a7850;margin:0 0 22px}
+.amazon-door-btn{font-size:16px;letter-spacing:.1em;min-height:64px;padding:20px 46px}
+.amazon-door-note{font-size:14px;color:#7a7d6d;margin:22px auto 0;max-width:430px}
+@media(max-width:720px){.amazon-door{padding:52px 22px 0}.amazon-door-btn{font-size:14px;padding:18px 26px;width:100%;max-width:430px}}
+#books .reveal-item{opacity:1!important;transform:none!important;transition:none!important}
 </style>
 </body>
 </html>
