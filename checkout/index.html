@@ -5,51 +5,85 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Checkout — Grim Chronicles</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Grim Chronicles checkout — we send you to the secure checkout page for the exact product you picked.">
+<meta name="description" content="Grim Chronicles checkout — review your cart and check out securely on each product's own page.">
 <style>
-  body{font-family:Georgia,serif;background:#0b0b0b;color:#f5f0e6;text-align:center;padding:12vh 20px;margin:0}
+  body{font-family:Georgia,serif;background:#0b0b0b;color:#f5f0e6;text-align:center;padding:6vh 20px;margin:0}
   a{color:#d4af37}
-  .card{max-width:560px;margin:0 auto}
-  #status{font-size:20px;line-height:1.5}
-  #detail{color:#c9c2ae;font-size:15px}
+  .card{max-width:640px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 6px}
+  #status{font-size:17px;line-height:1.5;color:#c9c2ae}
+  table{width:100%;border-collapse:collapse;margin:26px auto;text-align:left}
+  th,td{padding:10px 8px;border-bottom:1px solid #2a2a2a;vertical-align:middle}
+  th{color:#c9c2ae;font-weight:normal;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  td.price,td.line-total,th.num{text-align:right;white-space:nowrap}
+  td.qty{text-align:center;white-space:nowrap}
+  .thumb{width:52px;height:52px;object-fit:cover;border-radius:6px;display:block}
+  .buy{display:inline-block;margin-top:4px;font-size:14px}
+  #totals{margin:22px auto 6px;text-align:right;max-width:640px}
+  #subtotal-line{font-size:22px;margin:6px 0}
+  #subtotal{color:#d4af37;font-weight:bold}
+  .note{color:#c9c2ae;font-size:14px;line-height:1.55}
   ul{list-style:none;padding:0;text-align:left;max-width:480px;margin:24px auto}
-  li{padding:8px 0;border-bottom:1px solid #2a2a2a;display:flex;justify-content:space-between;gap:16px}
-  li span{color:#c9c2ae}
+  ul li{padding:8px 0;border-bottom:1px solid #2a2a2a;display:flex;justify-content:space-between;gap:16px}
+  ul li span{color:#c9c2ae}
 </style>
 </head>
 <body>
 <div class="card">
-  <p id="status">Taking you to checkout…</p>
-  <p id="detail"></p>
+  <h1 id="heading">Checkout — Grim Chronicles</h1>
+  <p id="status"></p>
+  <div id="cart"></div>
   <div id="fallback"></div>
 </div>
 <script>
 (function(){
-  // Catalog retailer_id -> product checkout link (the product's own /b/ Payhip link).
+  // Catalog: retailer_id -> product. Prices are EXACTLY the catalog prices in
+  // ~/workspace/grim-instagram-shop/catalog-products.json (the catalog Meta holds).
   var PRODUCTS = {
-    "topmark-tee":        {"name":"Topmark UFO Tee","price":45,"url":"https://grimchroniclesofficial.com/b/GVBRO","code":"GVBRO"},
-    "dictionary-tee":     {"name":"Dictionary Tee","price":45,"url":"https://grimchroniclesofficial.com/b/vm9Qy","code":"vm9Qy"},
-    "ufo-polo":           {"name":"UFO Polo","price":65,"url":"https://grimchroniclesofficial.com/b/MN7b3","code":"MN7b3"},
-    "medallion-polo":     {"name":"Medallion Polo","price":65,"url":"https://grimchroniclesofficial.com/b/OjGIb","code":"OjGIb"},
-    "stealth-tee":        {"name":"Stealth Tee","price":45,"url":"https://grimchroniclesofficial.com/b/NIC3a","code":"NIC3a"},
-    "sleeve-hits":        {"name":"Sleeve Hits Long-Sleeve","price":45,"url":"https://grimchroniclesofficial.com/b/tB2Tm","code":"tB2Tm"},
-    "ufo-back-sweater":   {"name":"UFO Back Sweater","price":85,"url":"https://grimchroniclesofficial.com/b/kmPh0","code":"kmPh0"},
-    "medallion-hoodie":   {"name":"Medallion Hoodie","price":85,"url":"https://grimchroniclesofficial.com/b/Y3AJZ","code":"Y3AJZ"},
-    "ufo-dad-hat":        {"name":"UFO Dad Hat","price":40,"url":"https://grimchroniclesofficial.com/b/dC6fD","code":"dC6fD"},
-    "cuffed-beanie":      {"name":"Cuffed Beanie","price":35,"url":"https://grimchroniclesofficial.com/b/Io7Rs","code":"Io7Rs"},
-    "eco-tote":           {"name":"Eco Tote","price":30,"url":"https://grimchroniclesofficial.com/b/jQwlJ","code":"jQwlJ"},
-    "embroidered-patch":  {"name":"Embroidered Patch","price":15,"url":"https://grimchroniclesofficial.com/b/blmd8","code":"blmd8"},
-    "chronicles-mug":     {"name":"Chronicles Mug","price":20,"url":"https://grimchroniclesofficial.com/b/K4815","code":"K4815"},
-    "coin-sticker":       {"name":"Coin Sticker","price":5,"url":"https://grimchroniclesofficial.com/b/lxeBw","code":"lxeBw"},
-    "vault-mary-celeste": {"name":"Mary Celeste — Case Files Vault","price":19.99,"url":"https://grimchroniclesofficial.com/b/ynmuE","code":"ynmuE"},
-    "vault-baychimo":     {"name":"SS Baychimo — Case Files Vault","price":19.99,"url":"https://grimchroniclesofficial.com/b/1Oxj0","code":"1Oxj0"},
-    "vault-seal":         {"name":"Seal Island — Case Files Vault","price":19.99,"url":"https://grimchroniclesofficial.com/b/CLOhl","code":"CLOhl"},
-    "vault-deering":      {"name":"Deering — Case Files Vault","price":19.99,"url":"https://grimchroniclesofficial.com/b/szvFP","code":"szvFP"},
-    "vault-smalls":       {"name":"Smalls — Case Files Vault","price":19.99,"url":"https://grimchroniclesofficial.com/b/N5kz7","code":"N5kz7"}
+    "topmark-tee":        {"name":"Topmark UFO Tee","price":45,"url":"https://grimchroniclesofficial.com/b/GVBRO","code":"GVBRO","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-topmark-tee.jpg"},
+    "dictionary-tee":     {"name":"Dictionary Tee","price":45,"url":"https://grimchroniclesofficial.com/b/vm9Qy","code":"vm9Qy","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-dictionary-tee.jpg"},
+    "ufo-polo":           {"name":"UFO Polo","price":65,"url":"https://grimchroniclesofficial.com/b/MN7b3","code":"MN7b3","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-ufo-polo.jpg"},
+    "medallion-polo":     {"name":"Medallion Polo","price":65,"url":"https://grimchroniclesofficial.com/b/OjGIb","code":"OjGIb","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-medallion-polo.jpg"},
+    "stealth-tee":        {"name":"Stealth Tee","price":45,"url":"https://grimchroniclesofficial.com/b/NIC3a","code":"NIC3a","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-stealth-tee.jpg"},
+    "sleeve-hits":        {"name":"Sleeve Hits Long-Sleeve","price":45,"url":"https://grimchroniclesofficial.com/b/tB2Tm","code":"tB2Tm","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-sleeve-hits.jpg"},
+    "ufo-back-sweater":   {"name":"UFO Back Sweater","price":85,"url":"https://grimchroniclesofficial.com/b/kmPh0","code":"kmPh0","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-ufo-back-sweater.jpg"},
+    "medallion-hoodie":   {"name":"Medallion Hoodie","price":85,"url":"https://grimchroniclesofficial.com/b/Y3AJZ","code":"Y3AJZ","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-medallion-hoodie.jpg"},
+    "ufo-dad-hat":        {"name":"UFO Dad Hat","price":40,"url":"https://grimchroniclesofficial.com/b/dC6fD","code":"dC6fD","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-ufo-dad-hat.jpg"},
+    "cuffed-beanie":      {"name":"Cuffed Beanie","price":35,"url":"https://grimchroniclesofficial.com/b/Io7Rs","code":"Io7Rs","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-cuffed-beanie.jpg"},
+    "eco-tote":           {"name":"Eco Tote","price":30,"url":"https://grimchroniclesofficial.com/b/jQwlJ","code":"jQwlJ","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-eco-tote.jpg"},
+    "embroidered-patch":  {"name":"Embroidered Patch","price":15,"url":"https://grimchroniclesofficial.com/b/blmd8","code":"blmd8","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-embroidered-patch.jpg"},
+    "chronicles-mug":     {"name":"Chronicles Mug","price":20,"url":"https://grimchroniclesofficial.com/b/K4815","code":"K4815","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-chronicles-mug.jpg"},
+    "coin-sticker":       {"name":"Coin Sticker","price":5,"url":"https://grimchroniclesofficial.com/b/lxeBw","code":"lxeBw","image":"https://grimchroniclesofficial.com/muse-v1/assets/photo-coin-sticker.jpg"},
+    "vault-mary-celeste": {"name":"Mary Celeste — Case Files Vault","price":19.99,"url":"https://grimchroniclesofficial.com/b/ynmuE","code":"ynmuE","image":null},
+    "vault-baychimo":     {"name":"SS Baychimo — Case Files Vault","price":19.99,"url":"https://grimchroniclesofficial.com/b/1Oxj0","code":"1Oxj0","image":null},
+    "vault-seal":         {"name":"Seal Island — Case Files Vault","price":19.99,"url":"https://grimchroniclesofficial.com/b/CLOhl","code":"CLOhl","image":null},
+    "vault-deering":      {"name":"Deering — Case Files Vault","price":19.99,"url":"https://grimchroniclesofficial.com/b/szvFP","code":"szvFP","image":null},
+    "vault-smalls":       {"name":"Smalls — Case Files Vault","price":19.99,"url":"https://grimchroniclesofficial.com/b/N5kz7","code":"N5kz7","image":null}
   };
   // Also resolve a bare /b/ code (e.g. Y3AJZ) back to its product.
   var BY_CODE = {};
   Object.keys(PRODUCTS).forEach(function(id){ BY_CODE[PRODUCTS[id].code.toLowerCase()] = id; });
+
+  function resolveId(raw){
+    if (!raw) return "";
+    var id = String(raw).trim();
+    if (PRODUCTS[id]) return id;
+    var low = id.toLowerCase();
+    if (PRODUCTS[low]) return low;
+    if (BY_CODE[low]) return BY_CODE[low];
+    return "";
+  }
+  function money(cents){ return "$" + (cents/100).toFixed(2); }
+  function centsOf(price){ return Math.round(price * 100); }
+  function parseQty(v){
+    var n = parseInt(v, 10);
+    if (isNaN(n) || n < 1) return 1;
+    if (n > 999) n = 999;
+    return n;
+  }
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
 
   var params = new URLSearchParams(window.location.search);
   function getParam(names){
@@ -57,7 +91,6 @@
       var v = params.get(names[i]);
       if (v) return v.trim();
     }
-    // case-insensitive fallback
     var keys = Array.from(params.keys());
     for (var j=0;j<keys.length;j++){
       if (names.indexOf(keys[j].toLowerCase()) !== -1){
@@ -68,41 +101,96 @@
     return "";
   }
 
-  var rawId    = getParam(["retailer_id","retailerid","product_id","productid","product","id","sku","content_id","contentid","item_id","itemid"]);
-  var quantity = getParam(["quantity","qty","count"]);
-  var coupon   = getParam(["coupon","coupon_code","couponcode","promo_code","promocode","discount_code"]);
-
-  var product = null, productId = "";
-  if (rawId){
-    if (PRODUCTS[rawId]) { productId = rawId; }
-    else if (PRODUCTS[rawId.toLowerCase()]) { productId = rawId.toLowerCase(); }
-    else if (BY_CODE[rawId.toLowerCase()]) { productId = BY_CODE[rawId.toLowerCase()]; }
-    if (productId) product = PRODUCTS[productId];
+  // ---- Build the cart from whatever parameter shape arrived ----
+  var cart = {};   // productId -> qty
+  var order = [];  // productIds in arrival order
+  function addToCart(rawId, qty){
+    var id = resolveId(rawId);
+    if (!id) return false;
+    if (!(id in cart)) { cart[id] = 0; order.push(id); }
+    cart[id] += parseQty(qty);
+    return true;
   }
 
-  var statusEl = document.getElementById('status');
-  var detailEl = document.getElementById('detail');
+  // Shape A (Meta Shops spec): ?products=<id>:<qty>,<id>:<qty>&coupon=CODE
+  var productsParam = getParam(["products","product_list","items","cart_items"]);
+  if (productsParam){
+    productsParam.split(",").forEach(function(entry){
+      entry = entry.trim();
+      if (!entry) return;
+      var idx = entry.lastIndexOf(":");
+      if (idx > 0){
+        addToCart(entry.slice(0, idx), entry.slice(idx + 1));
+      } else {
+        addToCart(entry, 1);
+      }
+    });
+  }
+
+  // Shape B: single product id + quantity (links, older integrations, Meta single-item sends)
+  var rawId = getParam(["retailer_id","retailerid","product_id","productid","product","id","sku","content_id","contentid","item_id","itemid"]);
+  if (rawId && !productsParam){
+    addToCart(rawId, getParam(["quantity","qty","count"]));
+  }
+
+  var coupon = getParam(["coupon","coupon_code","couponcode","promo_code","promocode","discount_code"]);
+
+  var headingEl  = document.getElementById('heading');
+  var statusEl   = document.getElementById('status');
+  var cartEl     = document.getElementById('cart');
   var fallbackEl = document.getElementById('fallback');
 
-  if (product){
-    var target = product.url;
-    var extra = [];
-    if (quantity) extra.push("quantity=" + encodeURIComponent(quantity));
-    if (coupon)   extra.push("coupon=" + encodeURIComponent(coupon));
-    if (extra.length) target += "?" + extra.join("&");
-    statusEl.textContent = "Taking you to checkout for " + product.name + "…";
-    var bits = ["$" + product.price.toFixed(2)];
-    if (quantity) bits.push("Quantity: " + quantity);
-    if (coupon)   bits.push("Coupon: " + coupon);
-    detailEl.innerHTML = bits.join(" · ") + '<br>If you are not redirected, <a href="' + target + '">tap here to continue to checkout</a>.';
-    setTimeout(function(){ window.location.replace(target); }, 900);
+  if (order.length){
+    // ---- Render a REAL CART: only the requested products, with a correct subtotal ----
+    headingEl.textContent = "Your Cart — Grim Chronicles";
+    statusEl.textContent = "Review your items below, then tap Checkout on each item to complete its secure checkout.";
+
+    var subtotalCents = 0;
+    var totalQty = 0;
+    var rows = "";
+    order.forEach(function(id){
+      var p = PRODUCTS[id];
+      var qty = cart[id];
+      var unitCents = centsOf(p.price);
+      var lineCents = unitCents * qty;
+      subtotalCents += lineCents;
+      totalQty += qty;
+
+      var target = p.url;
+      var extra = [];
+      extra.push("quantity=" + encodeURIComponent(qty));
+      if (coupon) extra.push("coupon=" + encodeURIComponent(coupon));
+      target += "?" + extra.join("&");
+
+      rows += "<tr>"
+        + "<td>" + (p.image ? '<img class="thumb" src="' + p.image + '" alt="">' : "") + "</td>"
+        + "<td>" + esc(p.name) + '<br><a class="buy" href="' + target + '">Checkout — ' + esc(p.name) + "</a></td>"
+        + '<td class="price">' + money(unitCents) + "</td>"
+        + '<td class="qty">' + qty + "</td>"
+        + '<td class="line-total">' + money(lineCents) + "</td>"
+        + "</tr>";
+    });
+
+    var html = "<table>"
+      + "<thead><tr><th></th><th>Product</th><th class=\"num\">Price</th><th>Qty</th><th class=\"num\">Total</th></tr></thead>"
+      + "<tbody>" + rows + "</tbody></table>"
+      + '<div id="totals">'
+      + (coupon ? '<p class="note">Coupon: ' + esc(coupon) + " — it travels with you and is applied at each item's checkout.</p>" : "")
+      + '<p id="subtotal-line">Subtotal: <span id="subtotal" data-subtotal="' + (subtotalCents/100).toFixed(2) + '">' + money(subtotalCents) + "</span></p>"
+      + '<p class="note">Cart Subtotal ' + money(subtotalCents) + " USD · " + totalQty + (totalQty === 1 ? " item" : " items")
+      + ". Subtotal is before shipping and taxes. Each item is checked out securely on its own page — tap Checkout next to the item.</p>"
+      + "</div>";
+    cartEl.innerHTML = html;
   } else {
-    statusEl.textContent = "Pick your product to check out:";
-    detailEl.textContent = rawId ? ("We could not match \"" + rawId + "\" to a product — choose from the full list below.") : "Choose from the full list below — each link goes to that product's own checkout.";
+    // ---- No (recognized) products: keep the friendly full pick list ----
+    headingEl.textContent = "Checkout — Grim Chronicles";
+    statusEl.textContent = productsParam || rawId
+      ? "We could not match the items in that link to products — choose from the full list below."
+      : "Pick your product to check out — each link goes to that product's own checkout.";
     var html = "<ul>";
     Object.keys(PRODUCTS).forEach(function(id){
       var p = PRODUCTS[id];
-      html += '<li><a href="' + p.url + '">' + p.name + '</a><span>$' + p.price.toFixed(2) + '</span></li>';
+      html += '<li><a href="' + p.url + '">' + esc(p.name) + '</a><span>$' + p.price.toFixed(2) + '</span></li>';
     });
     html += "</ul>";
     fallbackEl.innerHTML = html;
