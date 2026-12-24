@@ -196,11 +196,7 @@ body{background:#fcfbf8;color:#272523}
       <div class="company-hero-footer"><span>BOOKS · CHRONICLES · CASE FILES</span><span>GRIM CHRONICLES &middot; NEW YORK CITY</span></div>
     </section>
 
-    <section class="section start-section"><div class="start-path" id="start-here"><p class="start-path-label">NEW HERE? FOLLOW THE PATH — THREE STEPS, NO GUESSING</p><ol>
-<li><span class="sp-step">STEP 1 · START HERE</span><h3>The Third Keeper</h3><p>The channel's best-ranked case. Two lighthouse keepers trapped on a rock with a dead man — and no way off.</p><a class="button gold" href="https://www.amazon.com/dp/B0HS3MLDD7" target="_blank" rel="noopener">Read it on Amazon · $11.99</a></li>
-<li><span class="sp-step">STEP 2 · NEXT CASE</span><h3>Mary Celeste</h3><p>The most famous ghost ship in history — found sailing with her table set, and nobody aboard.</p><a class="button" href="https://www.amazon.com/dp/B0HR2T15WG" target="_blank" rel="noopener">Read it on Amazon · from $9.99</a></li>
-<li><span class="sp-step">STEP 3 · GO DEEPER</span><h3>The Case Files Vaults</h3><p>Read the book, then open the file — the dossier behind every case: documents, timelines, evidence.</p><a class="button" href="#vaults">Open the vaults</a></li>
-</ol></div></section>
+    
 
     <style>
 .book-doors{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:0 0 55px}
@@ -250,7 +246,12 @@ body{background:#fcfbf8;color:#272523}
     <section class="free-file section"><p class="eyebrow">YOUR FIRST CHAPTER STARTS HERE</p><h2>Begin with<br><em>a little curiosity.</em></h2><p>Get the Free Mini Case File through the official store’s email signup.</p><a class="button gold" href="https://grimchroniclesofficial.com/b/LzNUC" target="_blank" rel="noopener">Get the free mini case file</a><span>COMPLIMENTARY DIGITAL ENTRY</span></section>
 
 <section class="questions section" aria-labelledby="questions-title"><div><p class="eyebrow">A FEW THINGS TO KNOW</p><h2 id="questions-title">Good questions.<br><em>Clear answers.</em></h2></div><div class="faq-list"><details><summary>Where do I buy CHRONICLES clothing?</summary><p>Every product button takes you to its listing at grimchroniclesofficial.com. Choose available sizes and options, then complete your purchase through the official store.</p></details><details><summary>Where can I find the books?</summary><p>Grim Chronicles true stories are on Amazon — each book card above goes straight to its own Amazon page. Trap House Reads fiction is in bookstores worldwide through Books2Read. Check the store page for current availability.</p></details><details><summary>What is a Case Files Vault?</summary><p>Each vault is a digital dossier sold through the official store for $19.99. Open the individual listing for its full description.</p></details><details><summary>Where are sizing and delivery details?</summary><p>The official product listings provide purchase options and order information. Review the listing and checkout details before placing your order.</p></details></div></section>
-<div class="amazon-door"><p class="amazon-door-label">GRIM CHRONICLES · TRUE STORIES, ON AMAZON</p><a class="button gold amazon-door-btn" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Grim Chronicles on Amazon</a><p class="amazon-door-note">Every case, one shelf — the complete Grim Chronicles library lives on Amazon.</p></div><section class="books section" id="books"><div class="section-heading"><div><p class="eyebrow">THE BOOKS</p><h2>The stories<br><em>come first.</em></h2></div><p>Two houses, one shelf. Grim Chronicles tells true stories — on Amazon. Trap House Reads writes fiction — in bookstores worldwide. Pick a cover and go straight to the book.</p></div><div class="book-doors"><a class="button" href="books/#trap-house-reads">Trap House Reads — worldwide stores</a></div><div class="experience books-experience" aria-label="Featured books">
+<div class="amazon-door"><p class="amazon-door-label">GRIM CHRONICLES · TRUE STORIES, ON AMAZON</p><a class="button gold amazon-door-btn" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Grim Chronicles on Amazon</a><p class="amazon-door-note">Every case, one shelf — the complete Grim Chronicles library lives on Amazon.</p></div><section class="books section" id="books"><div class="section-heading"><div><p class="eyebrow">THE BOOKS</p><h2>The stories<br><em>come first.</em></h2></div><p>Two houses, one shelf. Grim Chronicles tells true stories — on Amazon. Trap House Reads writes fiction — in bookstores worldwide. Pick a cover and go straight to the book.</p></div><div class="book-doors"><a class="button" href="books/#trap-house-reads">Trap House Reads — worldwide stores</a></div><section class="section start-section"><div class="start-path" id="start-here"><p class="start-path-label">NEW HERE? FOLLOW THE PATH — THREE STEPS, NO GUESSING</p><ol>
+<li><span class="sp-step">STEP 1 · START HERE</span><h3>The Third Keeper</h3><p>The channel's best-ranked case. Two lighthouse keepers trapped on a rock with a dead man — and no way off.</p><a class="button gold" href="https://www.amazon.com/dp/B0HS3MLDD7" target="_blank" rel="noopener">Read it on Amazon · $11.99</a></li>
+<li><span class="sp-step">STEP 2 · NEXT CASE</span><h3>Mary Celeste</h3><p>The most famous ghost ship in history — found sailing with her table set, and nobody aboard.</p><a class="button" href="https://www.amazon.com/dp/B0HR2T15WG" target="_blank" rel="noopener">Read it on Amazon · from $9.99</a></li>
+<li><span class="sp-step">STEP 3 · GO DEEPER</span><h3>The Case Files Vaults</h3><p>Read the book, then open the file — the dossier behind every case: documents, timelines, evidence.</p><a class="button" href="#vaults">Open the vaults</a></li>
+</ol></div></section>
+<div class="experience books-experience" aria-label="Featured books">
       <div class="experience-stage">
         <div class="stage-grid" aria-hidden="true"></div><div class="stage-halo" aria-hidden="true"></div>
         <p class="experience-label eyebrow">FEATURED ON THE SHELF</p>
@@ -342,86 +343,26 @@ dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog
 document.querySelector('#year').textContent=String(new Date().getFullYear());
 renderCatalog();
 
-/* Native-scroll choreography; no scroll interception or image modifications. */
+/* Visitor-controlled showcases (2026-12-23 audit fix): scenes switch by button
+   only, in place. Nothing on this page moves because you scroll. */
 (() => {
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const hero=document.querySelector('.hero');
-  const heroProduct=document.querySelector('.hero-product');
-  const heroWord=document.querySelector('.hero-word');
   const header=document.querySelector('.site-header');
-  const clamp=(v,min=0,max=1)=>Math.max(min,Math.min(max,v));
-  let queued=false;
-  /* Every .experience block (the clothes showcase and the books showcase) runs this
-     same scene choreography, scoped to its own stage, scenes, buttons and progress. */
   const blocks=[...document.querySelectorAll('.experience')].map(experience=>{
-    const stage=experience.querySelector('.experience-stage');
     const scenes=[...experience.querySelectorAll('[data-scene]')];
     const sceneButtons=[...experience.querySelectorAll('[data-go-scene]')];
-    const progress=experience.querySelector('.experience-progress i');
-    const state={active:-1};
     function setScene(index){
-      const staticMode=reduced.matches||window.innerWidth<=720;
-      if(index===state.active)return;
-      state.active=index;
       scenes.forEach((scene,i)=>{
         scene.classList.toggle('active',i===index);
-        scene.inert=!staticMode&&i!==index;
-        if(staticMode)scene.removeAttribute('aria-hidden');else scene.setAttribute('aria-hidden',String(i!==index));
+        scene.inert=i!==index;
+        scene.setAttribute('aria-hidden',String(i!==index));
       });
       sceneButtons.forEach((button,i)=>button.setAttribute('aria-current',String(i===index)));
     }
-    function draw(){
-      if(reduced.matches)return;
-      const mobile=window.innerWidth<=720;
-      const rect=experience.getBoundingClientRect();
-      const top=header.getBoundingClientRect().height;
-      const range=experience.offsetHeight-stage.offsetHeight;
-      const p=clamp((top-rect.top)/Math.max(1,range));
-      const count=scenes.length;
-      const index=Math.min(count-1,Math.floor(p*count));
-      setScene(index);
-      if(progress)progress.style.transform=`scaleX(${p})`;
-      if(!mobile&&rect.bottom>0&&rect.top<window.innerHeight){
-        const local=(p*count)%1;
-        const img=scenes[index].querySelector('img');
-        if(img){
-          const tilt=mobile?0:-5+local*8;
-          img.style.transform=`translate3d(0,${(local-.5)*(mobile?-18:-48)}px,0) rotate(${tilt}deg) scale(${.94+local*.075})`;
-        }
-      }
-    }
-    sceneButtons.forEach(button=>button.addEventListener('click',()=>{
-      const index=Number(button.dataset.goScene);
-      const start=experience.getBoundingClientRect().top+window.scrollY-header.getBoundingClientRect().height;
-      const range=experience.offsetHeight-stage.offsetHeight;
-      window.scrollTo({top:start+((index+.2)/scenes.length)*range,behavior:reduced.matches?'auto':'smooth'});
-    }));
-    return {scenes,draw,reset(){state.active=-1;},setScene};
+    sceneButtons.forEach(button=>button.addEventListener('click',()=>setScene(Number(button.dataset.goScene))));
+    setScene(0);
+    return {setScene};
   });
-  function draw(){
-    queued=false;
-    header.classList.toggle('compact',window.scrollY>40);
-    if(reduced.matches)return;
-    const mobile=window.innerWidth<=720;
-    const heroRect=hero.getBoundingClientRect();
-    const heroProgress=clamp(-heroRect.top/heroRect.height);
-    if(heroRect.bottom>0){
-      if(heroProduct)heroProduct.style.transform=`translate3d(${heroProgress*(mobile?0:45)}px,${heroProgress*(mobile?-25:-80)}px,0) rotate(${heroProgress*4}deg)`;
-      if(heroWord)heroWord.style.transform=`translate3d(${-heroProgress*100}px,${heroProgress*40}px,0)`;
-    }
-    blocks.forEach(b=>b.draw());
-  }
-  function requestDraw(){if(!queued){queued=true;requestAnimationFrame(draw);}}
-  function configure(){
-    document.documentElement.classList.toggle('motion-enabled',!reduced.matches);
-    if(reduced.matches){blocks.forEach(b=>b.scenes.forEach(s=>{s.inert=false;s.removeAttribute('aria-hidden');}));}
-    else {blocks.forEach(b=>{b.reset();b.setScene(0);});}
-    requestDraw();
-  }
-  window.addEventListener('scroll',requestDraw,{passive:true});
-  window.addEventListener('resize',requestDraw);
-  reduced.addEventListener('change',configure);
-  configure();
+  window.addEventListener('scroll',()=>header.classList.toggle('compact',window.scrollY>40),{passive:true});
   requestAnimationFrame(()=>document.documentElement.classList.add('entry-ready'));
   const targets=[...document.querySelectorAll('.section-heading,.book-card,.vault-intro,.vault-list,.company>div,.free-file>.eyebrow,.free-file>h2,.questions>div,.footer-main')].filter(el=>!el.closest('#books'));
   if('IntersectionObserver' in window){
@@ -454,7 +395,7 @@ renderCatalog();
    const rect=hero.getBoundingClientRect();
    if(rect.bottom>0&&rect.top<innerHeight){
      const p=Math.min(1,Math.max(0,-rect.top/rect.height));
-     content.style.transform=`translate3d(0,${p*35}px,0) scale(${1+p*.035})`;
+     content.style.transform='none';
    }
  }
  function onScroll(){if(!queued){queued=true;requestAnimationFrame(draw);}}
@@ -464,7 +405,7 @@ renderCatalog();
  reduced.addEventListener('change',onScroll);
  positionLogo();draw();
 })();
-</script><div class="sticky-bar" id="stickyBar"><span class="sb-text">New here? Start with the channel's top case.</span><a class="sb-btn" href="https://www.amazon.com/dp/B0HS3MLDD7" target="_blank" rel="noopener">The Third Keeper · $11.99</a></div>
+</script><div class="sticky-bar" id="stickyBar"><span class="sb-text">New here? The full library waits at the bottom of the page.</span><a class="sb-btn" href="#books">Go to the books</a></div>
 <script>
 (function(){
   var bar=document.getElementById('stickyBar'); if(!bar) return;
@@ -512,6 +453,19 @@ renderCatalog();
 /* === Correction 2026-12-23: books last on the page; the books showcase is the clothes component === */
 .start-section .start-path{margin-bottom:0}
 .scene-visual .cover-link{display:block;height:100%}
+</style>
+
+<style>
+/* 2026-12-23 audit fix: showcases are visitor-controlled tabs at every width.
+   No pinned stages, no scroll-choreographed scenes, no scroll parallax. */
+.experience{height:auto!important}
+.experience-stage{position:relative!important;top:auto!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.experience-scene{position:relative!important;inset:auto!important;min-height:0!important;opacity:1!important;transform:none!important;transition:none!important;pointer-events:auto!important;display:none!important}
+.experience-scene.active{display:grid!important}
+.experience-controls{display:flex!important;position:relative!important;inset:auto!important;bottom:auto!important;left:auto!important;right:auto!important;padding:0 6vw 34px;gap:30px;align-items:center;z-index:8}
+.experience-progress{display:none!important}
+.scene-visual img{will-change:auto!important}
+@media(max-width:720px){.experience-scene.active{display:flex!important}.experience-controls{padding:0 22px 26px;gap:14px;flex-wrap:wrap}}
 </style>
 </body>
 </html>
