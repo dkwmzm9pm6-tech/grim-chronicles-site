@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f5f1">
-  <meta name="description" content="Grim Chronicles. True stories. Nothing made up. Discover CHRONICLES clothing, true-story books, and the Case Files Vaults.">
+  <meta name="description" content="Grim Chronicles. True stories. Nothing made up. Shop the CHRONICLES clothing line — the books live on their own shelf.">
   <title>Grim Chronicles | True Stories. Nothing Made Up.</title>
   <link rel="icon" href="../assets/favicon.webp" type="image/webp"><link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="preload" as="font" href="../assets/fonts/chronicle-serif.ttf" type="font/ttf" crossorigin>
@@ -179,22 +179,25 @@ body{background:#fcfbf8;color:#272523}
 @media (prefers-reduced-motion: reduce){.sticky-bar{transition:none}.case-stamp{transform:none}}
 </style>
 </head>
-<body>
+<body class="entry-locked">
+
+  <div class="entry-screen" id="entryScreen" role="dialog" aria-modal="true" aria-label="Welcome to Grim Chronicles">
+    <div class="entry-inner">
+      <span class="brand-lockup entry-lockup"><img class="brand-mark" src="assets/logo-mark.webp" width="256" height="256" alt="The Grim Chronicles lighthouse medallion"><span class="brand-words"><span class="brand-name">GRIM CHRONICLES</span><span class="brand-sub">TRUE STORIES · NOTHING MADE UP</span></span></span>
+      <p class="entry-line">True stories. Nothing made up.<br>The clothes are the show — the books are on their own shelf.</p>
+      <button class="button gold entry-enter" id="entryEnter" type="button">Enter the store</button>
+      <p class="entry-note">CHRONICLES CLOTHING · NEW YORK CITY</p>
+    </div>
+  </div>
+  <noscript><style>#entryScreen{display:none}</style></noscript>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="announcement">TRUE STORIES. NOTHING MADE UP.</div>
-  <header class="site-header">
+  <header class="site-header" id="home">
     <a href="#home" class="brand-logo" aria-label="Grim Chronicles home"><span class="brand-lockup"><img class="brand-mark" src="assets/logo-mark.webp" width="256" height="256" alt="" decoding="async"><span class="brand-words"><span class="brand-name">GRIM CHRONICLES</span><span class="brand-sub">TRUE STORIES · NOTHING MADE UP</span></span></span></a>
-    <nav id="navigation" aria-label="Main navigation"><a href="#departments">Explore</a><a href="../books/">Books</a><a href="#collection">CHRONICLES</a><a href="#vaults">Case files</a><a href="#company">Our story</a></nav>
-    <a href="https://grimchroniclesofficial.com" class="header-shop" target="_blank" rel="noopener">Visit the store</a>
+    <nav id="navigation" aria-label="Main navigation"><a href="#collection">Shop the clothes</a><a href="../books/">Books</a><a href="#company">Our story</a></nav>
     <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
   </header>
   <main id="main">
-    <section class="hero company-hero" id="home">
-      <div class="campaign-media"><div class="campaign-content"><img class="campaign-photo" src="assets/campaign-hero.svg" width="1536" height="786" alt="Grim Chronicles campaign: books and a cap on a brushed-metal table, with a model in black against sculptural ivory and burgundy architecture"></div></div>
-      <div class="company-hero-shade" aria-hidden="true"></div>
-      <div class="hero-copy company-hero-copy"><p class="eyebrow">WELCOME TO GRIM CHRONICLES</p><h1>A world of<br><em>true stories.</em></h1><p class="hero-description">Books to get lost in. Clothing to make your own.<br>Case files for the endlessly curious.</p><p class="homepage-tagline">TRUE STORIES. NOTHING MADE UP.</p><div class="hero-actions"><a class="button gold" href="#departments">Explore Grim Chronicles</a><a class="text-link" href="#books">Visit the library</a></div></div>
-      <div class="company-hero-footer"><span>BOOKS · CHRONICLES · CASE FILES</span><span>GRIM CHRONICLES &middot; NEW YORK CITY</span></div>
-    </section>
+    
 
     
 
@@ -210,18 +213,9 @@ body{background:#fcfbf8;color:#272523}
 .trap-grid .book-card .eyebrow{margin-bottom:22px}
 @media(max-width:720px){.trap-grid .book-card h3{font-size:24px;min-height:56px}.book-doors{gap:14px}}
 </style>
-<section class="clothing-department-intro section"><div><p class="eyebrow">MEET THE CLOTHING LINE</p><h2>And then,<br><em>make it yours.</em></h2></div><div><p>CHRONICLES is one expression of our world. Explore the official clothing, headwear, and accessories—each with a signature of its own.</p><a class="text-link" href="#collection">Go straight to the clothing</a></div></section>
 
-    <section class="experience" id="experience" aria-label="Discover the CHRONICLES collection">
-      <div class="experience-stage">
-        <div class="stage-grid" aria-hidden="true"></div><div class="stage-halo" aria-hidden="true"></div>
-        <p class="experience-label eyebrow">THE CHRONICLES EXPERIENCE</p>
-        <article class="experience-scene" data-scene="0"><div class="scene-copy"><p class="eyebrow">THE SIGNATURE</p><h2>Quiet detail.<br><em>Strong presence.</em></h2><p>The GC monogram — our signature mark.<br>Confidence is in the details.</p><a class="button outline" href="#collection">Explore CHRONICLES</a></div><figure class="scene-visual"><img src="assets/gc-monogram-scene.svg" width="1170" height="1183" alt="The Grim Chronicles GC monogram — the signature mark"><figcaption>GC MONOGRAM / THE SIGNATURE</figcaption></figure></article>
-        <article class="experience-scene" data-scene="1"><div class="scene-copy"><p class="eyebrow">THE EXPRESSION</p><h2>One world.<br><em>Your expression.</em></h2><p>The medallion tells the story.<br>Each piece gives it a different voice.</p><a class="button outline" href="https://grimchroniclesofficial.com/b/Y3AJZ" target="_blank" rel="noopener">Explore the Medallion Hoodie · $85</a></div><figure class="scene-visual"><img src="assets/dept-clothing.svg" width="2000" height="2000" alt="Official Medallion Hoodie product photograph" loading="lazy"><figcaption>MEDALLION HOODIE / CHRONICLES</figcaption></figure></article>
-        <article class="experience-scene" data-scene="2"><div class="scene-copy"><p class="eyebrow">THE EVERYDAY</p><h2>Make it<br><em>your own.</em></h2><p>From the first layer to the finishing touch.<br>Carry the story into every day.</p><a class="button outline" href="https://grimchroniclesofficial.com/b/dC6fD" target="_blank" rel="noopener">Explore the UFO Dad Hat · $40</a></div><figure class="scene-visual"><img src="assets/scene-ufo-dad-hat.svg" width="2000" height="2000" alt="Official UFO Dad Hat product photograph" loading="lazy"><figcaption>UFO DAD HAT / CHRONICLES</figcaption></figure></article>
-        <div class="experience-controls" aria-label="Collection scenes"><button type="button" data-go-scene="0" aria-label="Discover the GC monogram">The signature</button><button type="button" data-go-scene="1" aria-label="Discover the Medallion Hoodie">The expression</button><button type="button" data-go-scene="2" aria-label="Discover the UFO Dad Hat">The everyday</button><div class="experience-progress" aria-hidden="true"><i></i></div></div>
-      </div>
-    </section>
+
+    
 
     <section class="collection section" id="collection">
       <div class="section-heading"><div><p class="eyebrow">THE CHRONICLES COLLECTION</p><h2>Wear your<br><em>next chapter.</em></h2></div><p>Clothing, headwear, and everyday signatures. Explore the official collection.</p></div>
@@ -231,26 +225,23 @@ body{background:#fcfbf8;color:#272523}
       <div id="empty-state" hidden><h3>A fresh search, a new discovery.</h3><p>Try another name or explore every piece.</p><button class="button outline" type="button" id="reset-catalog">View all pieces</button></div>
     </section>
 
-    <section class="section bundle-section" aria-label="The complete Case Files Vault set"><div class="bundle-band"><p class="eyebrow">THE COMPLETE SET · CASE FILES VAULTS</p><h3>Take the whole case file.</h3><p>Six cases. Six dossiers. Every vault on the shelf — <b>$19.99 each, $119.94 for the complete set</b> of Grim case files.</p><a class="button gold" href="#vaults">See the six vaults</a></div></section><section class="vaults section" id="vaults"><div class="vault-intro"><p class="eyebrow">THE CASE FILES VAULTS</p><h2>For the ones<br>who <em>look closer.</em></h2><p>Go beyond the book with a digital dossier from Grim Chronicles. Explore the case-file collection at the official store.</p><div class="vault-price"><strong>$19.99</strong><span>PER DIGITAL DOSSIER</span></div></div><div class="vault-list"><a href="https://grimchroniclesofficial.com/b/ynmuE" target="_blank" rel="noopener"><span>Mary Celeste</span><small>Explore the dossier</small></a><a href="https://grimchroniclesofficial.com/b/1Oxj0" target="_blank" rel="noopener"><span>SS Baychimo</span><small>Explore the dossier</small></a><a href="https://grimchroniclesofficial.com/b/CLOhl" target="_blank" rel="noopener"><span>Seal of Silence</span><small>Explore the dossier</small></a><a href="https://grimchroniclesofficial.com/b/szvFP" target="_blank" rel="noopener"><span>Carroll A. Deering</span><small>Explore the dossier</small></a><a href="https://grimchroniclesofficial.com/b/N5kz7" target="_blank" rel="noopener"><span>Smalls Lighthouse</span><small>Explore the dossier</small></a></div></section>
-    <section class="department-gateway section" id="departments" aria-labelledby="departments-title">
-      <div class="gateway-intro"><p class="eyebrow">ONE COMPANY. MANY WAYS IN.</p><h2 id="departments-title">Find your<br><em>next chapter.</em></h2><p>Welcome to the whole world of Grim Chronicles. Read the stories, wear the story, or follow your curiosity a little further.</p></div>
-      <div class="department-cards">
-        <a class="department-card dept-books" href="#books"><div class="department-picture"><img src="assets/dept-books.svg" width="1536" height="1024" alt="Architectural books still life with clothbound books, brushed metal and warm stone" loading="lazy"></div><div class="department-card-copy"><p class="eyebrow">READ</p><h3>The Books</h3><p>True stories, told one page at a time.</p><span>Explore the library</span></div></a>
-        <a class="department-card dept-clothing" href="#collection"><div class="department-picture"><img src="assets/dept-clothing.svg" width="2000" height="2000" alt="Official CHRONICLES Medallion Hoodie" loading="lazy"></div><div class="department-card-copy"><p class="eyebrow">WEAR</p><h3>CHRONICLES</h3><p>The clothing line. Your everyday signature.</p><span>Explore the clothing</span></div></a>
-        <a class="department-card dept-files" href="#vaults"><div class="department-picture"><img src="assets/dept-files.svg" width="1254" height="1254" alt="Official Grim Chronicles medallion" loading="lazy"></div><div class="department-card-copy"><p class="eyebrow">DISCOVER</p><h3>Case Files</h3><p>Digital dossiers for a closer look.</p><span>Enter the vaults</span></div></a>
-      </div>
+    
+    
+
+    <section class="company-band" id="company">
+      <p class="eyebrow">ONE COMPANY · NEW YORK CITY</p>
+      <p class="company-line">Grim Chronicles tells true stories — <em>CHRONICLES</em> is the clothing line that carries them.</p>
+      <div class="company-links"><a class="text-link" href="https://www.youtube.com/@GrimChroniclesOfficials" target="_blank" rel="noopener">YouTube</a><a class="text-link" href="https://www.instagram.com/thechroniclesbrand/" target="_blank" rel="noopener">Instagram</a><a class="text-link" href="https://www.tiktok.com/@GrimChroniclesOfficial" target="_blank" rel="noopener">TikTok</a><a class="text-link" href="https://www.facebook.com/profile.php?id=61598046112321" target="_blank" rel="noopener">Facebook</a></div>
     </section>
 
-    <section class="company section" id="company"><img src="assets/dept-files.svg" width="1254" height="1254" alt="The official Grim Chronicles lighthouse medallion" loading="lazy"><div><p class="eyebrow">ONE COMPANY. A WORLD TO DISCOVER.</p><h2>Built on truth.<br><em>Made with purpose.</em></h2><p>Grim Chronicles brings true-story books, the YouTube channel, and case files together with CHRONICLES, our NYC clothing line.</p><p>Curiosity leads the way. The story carries on.</p><p class="company-tagline">TRUE STORIES. NOTHING MADE UP.</p><div class="company-links"><a class="text-link" href="https://www.youtube.com/@GrimChroniclesOfficials" target="_blank" rel="noopener">Watch Grim Chronicles</a><a class="text-link" href="https://www.instagram.com/thechroniclesbrand/" target="_blank" rel="noopener">Follow CHRONICLES</a><a class="text-link" href="https://www.tiktok.com/@GrimChroniclesOfficial" target="_blank" rel="noopener">TikTok</a><a class="text-link" href="https://www.facebook.com/profile.php?id=61598046112321" target="_blank" rel="noopener">Facebook</a></div></div></section>
+    
 
-    <section class="free-file section"><p class="eyebrow">YOUR FIRST CHAPTER STARTS HERE</p><h2>Begin with<br><em>a little curiosity.</em></h2><p>Get the Free Mini Case File through the official store’s email signup.</p><a class="button gold" href="https://grimchroniclesofficial.com/b/LzNUC" target="_blank" rel="noopener">Get the free mini case file</a><span>COMPLIMENTARY DIGITAL ENTRY</span></section>
 
-<section class="questions section" aria-labelledby="questions-title"><div><p class="eyebrow">A FEW THINGS TO KNOW</p><h2 id="questions-title">Good questions.<br><em>Clear answers.</em></h2></div><div class="faq-list"><details><summary>Where do I buy CHRONICLES clothing?</summary><p>Every product button takes you to its listing at grimchroniclesofficial.com. Choose available sizes and options, then complete your purchase through the official store.</p></details><details><summary>Where can I find the books?</summary><p>The books live on their own shelf — use the Books tab on the side of this page or the link at the bottom. Grim Chronicles true stories are on Amazon, and Trap House Reads fiction is in bookstores worldwide through Books2Read.</p></details><details><summary>What is a Case Files Vault?</summary><p>Each vault is a digital dossier sold through the official store for $19.99. Open the individual listing for its full description.</p></details><details><summary>Where are sizing and delivery details?</summary><p>The official product listings provide purchase options and order information. Review the listing and checkout details before placing your order.</p></details></div></section>
 <section class="books-band section" id="books"><p class="eyebrow">THE BOOKS LIVE ON THEIR OWN SHELF</p><h2>The stories are<br><em>on the side.</em></h2><p>This house is for the clothes. Every Grim Chronicles case and every Trap House Reads title waits on the books page — and the complete Grim Chronicles library lives on Amazon.</p><div class="books-band-actions"><a class="button gold" href="../books/">Books — browse the shelf</a><a class="button" href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Grim Chronicles on Amazon</a></div></section>
   </main>
-  <footer class="site-footer section"><div class="footer-main"><div class="footer-brand"><span class="brand-lockup"><img class="brand-mark" src="assets/logo-mark.webp" width="256" height="256" alt="" decoding="async"><span class="brand-words"><span class="brand-name">GRIM CHRONICLES</span><span class="brand-sub">TRUE STORIES · NOTHING MADE UP</span></span></span><p>TRUE STORIES. NOTHING MADE UP.</p></div><div><h3>Discover</h3><a href="#collection">CHRONICLES</a><a href="#books">The books</a><a href="#vaults">Case files</a><a href="#company">Our story</a></div><div><h3>Connect</h3><a href="https://www.youtube.com/@GrimChroniclesOfficials" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thechroniclesbrand/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@GrimChroniclesOfficial" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61598046112321" target="_blank" rel="noopener">Facebook</a><a href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Amazon author page</a></div><div><h3>The official store</h3><a href="https://grimchroniclesofficial.com" target="_blank" rel="noopener">grimchroniclesofficial.com</a><a href="https://grimchroniclesofficial.com/b/LzNUC" target="_blank" rel="noopener">Free Mini Case File</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Grim Chronicles</span><span>CHRONICLES · NYC</span><a href="#home">Back to top</a></div></footer>
+  <footer class="site-footer section"><div class="footer-main"><div class="footer-brand"><span class="brand-lockup"><img class="brand-mark" src="assets/logo-mark.webp" width="256" height="256" alt="" decoding="async"><span class="brand-words"><span class="brand-name">GRIM CHRONICLES</span><span class="brand-sub">TRUE STORIES · NOTHING MADE UP</span></span></span><p>TRUE STORIES. NOTHING MADE UP.</p></div><div><h3>Discover</h3><a href="#collection">CHRONICLES</a><a href="#books">The books</a><a href="#company">Our story</a></div><div><h3>Connect</h3><a href="https://www.youtube.com/@GrimChroniclesOfficials" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thechroniclesbrand/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@GrimChroniclesOfficial" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61598046112321" target="_blank" rel="noopener">Facebook</a><a href="https://amazon.com/author/grimchronicles" target="_blank" rel="noopener">Amazon author page</a></div><div><h3>The official store</h3><a href="https://grimchroniclesofficial.com" target="_blank" rel="noopener">grimchroniclesofficial.com</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Grim Chronicles</span><span>CHRONICLES · NYC</span><a href="#home">Back to top</a></div></footer>
   <dialog id="product-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="Close product details">Close</button><div class="dialog-photo"><img id="dialog-image" alt="" width="2000" height="2000"></div><div class="dialog-copy"><p class="eyebrow" id="dialog-category">CHRONICLES</p><h2 id="dialog-title"></h2><p id="dialog-price"></p><p id="dialog-description"></p><div id="dialog-options" class="dialog-options" hidden></div><p class="dialog-note">Select available sizes and options on the official product page.</p><a id="dialog-buy" class="button gold" href="https://grimchroniclesofficial.com" target="_blank" rel="noopener">Choose options & buy</a></div></dialog>
-<script>const GC_CATALOG=[{"id":"topmark-tee","name":"Topmark Tee","price":45,"category":"clothing","image":"assets/photo-gc-tee-black.png","path":"GVBRO","description":"The Topmark Tee from the official CHRONICLES clothing line: the GC embroidered at the left chest in six colorways, the Grim definition on the back. Pick a color to see the real shirt, and choose your size on the product page.","colors":[{"name":"Black","hex":"#1b1b1b","thread":"White GC","image":"assets/photo-gc-tee-black.png","sizes":["XS","S","M","L","XL","2XL","3XL","4XL","5XL"]},{"name":"White","hex":"#f4f4f0","thread":"Black GC","image":"assets/photo-gc-tee-white.png","sizes":["XS","S","M","L","XL","2XL","3XL","4XL","5XL"]},{"name":"Red","hex":"#c8102e","thread":"White GC","image":"assets/photo-gc-tee-red.png","sizes":["XS","S","M","L","XL","2XL","3XL","4XL","5XL"]},{"name":"Yellow","hex":"#f2c230","thread":"Black GC","image":"assets/photo-gc-tee-yellow.png","sizes":["XS","S","M","L","XL","2XL","3XL","4XL"]},{"name":"Blue","hex":"#2b4f9e","thread":"White GC","image":"assets/photo-gc-tee-blue.png","sizes":["XS","S","M","L","XL","2XL","3XL","4XL","5XL"]},{"name":"Gray","hex":"#b9bcbe","thread":"Black GC","image":"assets/photo-gc-tee-gray.png","sizes":["XS","S","M","L","XL","2XL","3XL","4XL","5XL"]}]},{"id":"dictionary-tee","name":"Dictionary Tee","price":45,"category":"clothing","image":"assets/photo-dictionary-tee.jpg","path":"vm9Qy","description":"The Dictionary Tee brings a distinct expression to the CHRONICLES collection. Explore the official listing for the complete details."},{"id":"medallion-polo","name":"Medallion Polo","price":65,"category":"clothing","image":"assets/photo-medallion-polo.jpg","path":"OjGIb","description":"The official Grim Chronicles medallion on a CHRONICLES polo. Discover the available options at the official store."},{"id":"stealth-tee","name":"Stealth Tee","price":45,"category":"clothing","image":"assets/photo-stealth-tee.jpg","path":"NIC3a","description":"The Stealth Tee from CHRONICLES. A distinct piece in the collection, shown exactly as supplied in the official product photography."},{"id":"chronicles-sleeve-longsleeve","name":"CHRONICLES Sleeve-Words Long-Sleeve","price":45,"category":"clothing","image":"assets/pick-2026-12-24/06c-front.jpg","path":"chronicles-sleeve-words","description":"The CHRONICLES Sleeve-Words Long-Sleeve from the official CHRONICLES clothing line: CHRONICLES in white down both sleeves — and nothing else on the garment. Clean black, front to back."},{"id":"ufo-back-sweater","name":"UFO Back Sweater","price":85,"category":"clothing","image":"assets/photo-ufo-back-sweater.jpg","path":"kmPh0","description":"A CHRONICLES sweater: the GC embroidered on the left chest, its own UFO mark across the back. Discover the full product at the official store."},{"id":"medallion-hoodie","name":"Medallion Hoodie","price":85,"category":"clothing","image":"assets/photo-medallion-hoodie.jpg","path":"Y3AJZ","description":"The Medallion Hoodie carries the official Grim Chronicles medallion. Explore the product page for its complete design and available options."},{"id":"ufo-dad-hat","name":"UFO Dad Hat","price":40,"category":"headwear","image":"assets/photo-ufo-dad-hat.jpg","path":"dC6fD","description":"The UFO Dad Hat from CHRONICLES. A finishing touch for the everyday collection."},{"id":"cuffed-beanie","name":"Cuffed Beanie","price":35,"category":"headwear","image":"assets/photo-cuffed-beanie.jpg","path":"Io7Rs","description":"The Cuffed Beanie from the official CHRONICLES headwear collection. See the store listing for available options."},{"id":"eco-tote","name":"Eco Tote","price":30,"category":"accessories","image":"assets/photo-eco-tote.jpg","path":"jQwlJ","description":"The CHRONICLES Eco Tote. Carry your next chapter with the official collection."},{"id":"embroidered-patch","name":"Embroidered Patch","price":15,"category":"accessories","image":"assets/photo-embroidered-patch.jpg","path":"blmd8","description":"The official CHRONICLES Embroidered Patch. A compact signature from the accessories collection."},{"id":"chronicles-mug","name":"Chronicles Mug","price":20,"category":"accessories","image":"assets/photo-chronicles-mug.jpg","path":"K4815","description":"The Chronicles Mug from the official accessories collection. Discover the full listing at the store."},{"id":"coin-sticker","name":"Coin Sticker","price":5,"category":"accessories","image":"assets/photo-coin-sticker.jpg","path":"lxeBw","description":"The official Coin Sticker, featuring the Grim Chronicles medallion."}];
+<script>const GC_CATALOG=[{"id":"topmark-tee","name":"Topmark Tee","price":45,"category":"clothing","image":"assets/photo-gc-tee-black.png","path":"GVBRO","description":"The Topmark Tee from the official CHRONICLES clothing line: the GC embroidered at the left chest in six colorways, the Grim definition on the back. Pick a color to see the real shirt, and choose your size on the product page.","colors":[{"name":"Black","hex":"#1b1b1b","thread":"White GC","image":"assets/photo-gc-tee-black.png","sizes":["XS","S","M","L","XL","2XL","3XL","4XL","5XL"]},{"name":"White","hex":"#f4f4f0","thread":"Black GC","image":"assets/photo-gc-tee-white.png","sizes":["XS","S","M","L","XL","2XL","3XL","4XL","5XL"]},{"name":"Red","hex":"#c8102e","thread":"White GC","image":"assets/photo-gc-tee-red.png","sizes":["XS","S","M","L","XL","2XL","3XL","4XL","5XL"]},{"name":"Yellow","hex":"#f2c230","thread":"Black GC","image":"assets/photo-gc-tee-yellow.png","sizes":["XS","S","M","L","XL","2XL","3XL","4XL"]},{"name":"Blue","hex":"#2b4f9e","thread":"White GC","image":"assets/photo-gc-tee-blue.png","sizes":["XS","S","M","L","XL","2XL","3XL","4XL","5XL"]},{"name":"Gray","hex":"#b9bcbe","thread":"Black GC","image":"assets/photo-gc-tee-gray.png","sizes":["XS","S","M","L","XL","2XL","3XL","4XL","5XL"]}]},{"id":"dictionary-tee","name":"Dictionary Tee","price":45,"category":"clothing","image":"assets/photo-dictionary-tee.jpg","path":"vm9Qy","description":"The Dictionary Tee brings a distinct expression to the CHRONICLES collection. Explore the official listing for the complete details."},{"id":"medallion-polo","name":"Medallion Polo","price":65,"category":"clothing","image":"assets/photo-medallion-polo.jpg","path":"OjGIb","description":"The official Grim Chronicles medallion on a CHRONICLES polo. Discover the available options at the official store."},{"id":"stealth-tee","name":"Stealth Tee","price":45,"category":"clothing","image":"assets/photo-stealth-tee.jpg","path":"NIC3a","description":"The Stealth Tee from CHRONICLES. A distinct piece in the collection, shown exactly as supplied in the official product photography."},{"id":"ufo-back-sweater","name":"UFO Back Sweater","price":85,"category":"clothing","image":"assets/photo-ufo-back-sweater.jpg","path":"kmPh0","description":"A CHRONICLES sweater: the GC embroidered on the left chest, its own UFO mark across the back. Discover the full product at the official store."},{"id":"medallion-hoodie","name":"Medallion Hoodie","price":85,"category":"clothing","image":"assets/photo-medallion-hoodie.jpg","path":"Y3AJZ","description":"The Medallion Hoodie carries the official Grim Chronicles medallion. Explore the product page for its complete design and available options."},{"id":"ufo-dad-hat","name":"UFO Dad Hat","price":40,"category":"headwear","image":"assets/photo-ufo-dad-hat.jpg","path":"dC6fD","description":"The UFO Dad Hat from CHRONICLES. A finishing touch for the everyday collection."},{"id":"cuffed-beanie","name":"Cuffed Beanie","price":35,"category":"headwear","image":"assets/photo-cuffed-beanie.jpg","path":"Io7Rs","description":"The Cuffed Beanie from the official CHRONICLES headwear collection. See the store listing for available options."},{"id":"eco-tote","name":"Eco Tote","price":30,"category":"accessories","image":"assets/photo-eco-tote.jpg","path":"jQwlJ","description":"The CHRONICLES Eco Tote. Carry your next chapter with the official collection."},{"id":"embroidered-patch","name":"Embroidered Patch","price":15,"category":"accessories","image":"assets/photo-embroidered-patch.jpg","path":"blmd8","description":"The official CHRONICLES Embroidered Patch. A compact signature from the accessories collection."},{"id":"chronicles-mug","name":"Chronicles Mug","price":20,"category":"accessories","image":"assets/photo-chronicles-mug.jpg","path":"K4815","description":"The Chronicles Mug from the official accessories collection. Discover the full listing at the store."},{"id":"coin-sticker","name":"Coin Sticker","price":5,"category":"accessories","image":"assets/photo-coin-sticker.jpg","path":"lxeBw","description":"The official Coin Sticker, featuring the Grim Chronicles medallion."}];
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
 function closeMenu(){
@@ -283,7 +274,7 @@ const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD
 const productUrl=product=>`https://grimchroniclesofficial.com/b/${product.path}`;
 const imageUrl=product=>product.image;
 let category='all';
-const featuredOrder=['medallion-polo','medallion-hoodie','topmark-tee','dictionary-tee','stealth-tee','chronicles-sleeve-longsleeve','ufo-back-sweater','ufo-dad-hat','cuffed-beanie','eco-tote','embroidered-patch','chronicles-mug','coin-sticker'];
+const featuredOrder=['medallion-polo','medallion-hoodie','topmark-tee','dictionary-tee','stealth-tee','ufo-back-sweater','ufo-dad-hat','cuffed-beanie','eco-tote','embroidered-patch','chronicles-mug','coin-sticker'];
 function renderCatalog(){
   const query=search.value.trim().toLowerCase();
   const products=GC_CATALOG.filter(p=>(category==='all'||p.category===category)&&`${p.name} ${p.category}`.toLowerCase().includes(query));
@@ -374,47 +365,13 @@ renderCatalog();
   });
   window.addEventListener('scroll',()=>header.classList.toggle('compact',window.scrollY>40),{passive:true});
   requestAnimationFrame(()=>document.documentElement.classList.add('entry-ready'));
-  const targets=[...document.querySelectorAll('.section-heading,.book-card,.vault-intro,.vault-list,.company>div,.free-file>.eyebrow,.free-file>h2,.questions>div,.footer-main')].filter(el=>!el.closest('#books'));
+  const targets=[...document.querySelectorAll('.section-heading,.footer-main')];
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.1,rootMargin:'0px 0px -20px 0px'});
     targets.forEach(el=>{el.classList.add('reveal-item');observer.observe(el);});
   }
 })();
 
-/* Restrained native-scroll camera movement for the owner-supplied campaign. */
-(() => {
- const photo=document.querySelector('.campaign-photo');
- const logo=document.querySelector('.campaign-chest-logo');
- const content=document.querySelector('.campaign-content');
- const hero=document.querySelector('.company-hero');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- function positionLogo(){
-   if(!logo||!photo.naturalWidth)return;
-   const width=photo.clientWidth,height=photo.clientHeight;
-   const scale=Math.max(width/photo.naturalWidth,height/photo.naturalHeight);
-   const drawWidth=photo.naturalWidth*scale,drawHeight=photo.naturalHeight*scale;
-   const horizontalOffset=window.innerWidth<=720?width-drawWidth:(width-drawWidth)/2;
-   logo.style.left=`${horizontalOffset+drawWidth*.927}px`;
-   logo.style.top=`${(height-drawHeight)/2+drawHeight*.449}px`;
-   logo.style.width=`${drawWidth*.022}px`;
- }
- let queued=false;
- function draw(){
-   queued=false;
-   if(reduced.matches||window.innerWidth<=720){content.style.transform='none';return;}
-   const rect=hero.getBoundingClientRect();
-   if(rect.bottom>0&&rect.top<innerHeight){
-     const p=Math.min(1,Math.max(0,-rect.top/rect.height));
-     content.style.transform='none';
-   }
- }
- function onScroll(){if(!queued){queued=true;requestAnimationFrame(draw);}}
- photo.addEventListener('load',positionLogo);
- window.addEventListener('resize',()=>{positionLogo();onScroll();});
- window.addEventListener('scroll',onScroll,{passive:true});
- reduced.addEventListener('change',onScroll);
- positionLogo();draw();
-})();
 </script><style>
 .side-books-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;z-index:60;background:#080908;color:#e8dfc8;font-size:11px;font-weight:600;letter-spacing:.28em;padding:16px 9px;border:1px solid #92713c66;border-right:0;border-radius:8px 0 0 8px;text-decoration:none}
 .side-books-tab:hover{background:#92713c;color:#fff}
@@ -434,28 +391,7 @@ renderCatalog();
 @media(max-width:720px){.side-books-tab{padding:13px 7px;font-size:10px}}
 </style>
 <a class="side-books-tab" href="../books/" aria-label="Go to the books page">BOOKS</a>
-<div class="sticky-bar" id="stickyBar"><span class="sb-text">New here? The full library waits at the bottom of the page.</span><a class="sb-btn" href="#books">Go to the books</a></div>
-<script>
-(function(){
-  var bar=document.getElementById('stickyBar'); if(!bar) return;
-  var footer=document.querySelector('.site-footer');
-  var footerVisible=false, dialogOpen=false;
-  function update(){
-    var past=window.scrollY>window.innerHeight*0.85;
-    bar.classList.toggle('show', past && !footerVisible && !dialogOpen);
-  }
-  window.addEventListener('scroll',update,{passive:true});
-  window.addEventListener('resize',update);
-  if('IntersectionObserver' in window && footer){
-    new IntersectionObserver(function(e){footerVisible=e[0].isIntersecting;update();}).observe(footer);
-  }
-  var dlg=document.getElementById('product-dialog');
-  if(dlg && 'MutationObserver' in window){
-    new MutationObserver(function(){dialogOpen=dlg.hasAttribute('open');update();}).observe(dlg,{attributes:true,attributeFilter:['open']});
-  }
-  update();
-})();
-</script>
+
 
 <style>
 /* === Redesign 2026-12-23: featured-4 carousel, /books/ shelf page, bundle wrap === */
@@ -691,5 +627,43 @@ p{color:#b3ac9c}
 .footer-brand .brand-name{font-size:19px}
 }
 </style>
+
+<style>
+/* === 2026-12-27 simplify: entry screen + short page (king ace: too many sections) === */
+body.entry-locked{overflow:hidden}
+.entry-screen{position:fixed;inset:0;z-index:500;background:radial-gradient(130% 100% at 50% 0%,#1a1c15 0%,#080908 58%);display:flex;align-items:center;justify-content:center;padding:28px 22px;transition:opacity .55s ease;text-align:center}
+.entry-screen.gone{opacity:0;pointer-events:none}
+.entry-inner{display:flex;flex-direction:column;align-items:center;max-width:620px}
+.entry-lockup{flex-direction:column;gap:24px}
+.entry-lockup .brand-mark{width:118px;height:118px;border-width:2px;box-shadow:0 0 0 8px rgba(201,163,91,.08),0 24px 60px rgba(0,0,0,.55)}
+.entry-lockup .brand-words{align-items:center;gap:8px}
+.entry-lockup .brand-name{font-size:clamp(27px,6.4vw,44px);letter-spacing:.14em}
+.entry-lockup .brand-sub{font-size:clamp(8px,2vw,11px);letter-spacing:.4em}
+.entry-line{margin:34px 0 30px;color:#cfcab9;font-size:clamp(15px,3.6vw,18px);line-height:1.65}
+.entry-enter{min-width:min(320px,80vw);min-height:58px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.entry-note{margin:26px 0 0;font-size:10px;letter-spacing:.32em;color:#8f8b7d}
+.company-band{padding:64px 6vw;max-width:1800px;margin:0 auto;border-top:1px solid var(--line);text-align:left}
+.company-band .company-line{font-family:var(--serif);font-size:clamp(24px,3vw,38px);line-height:1.3;color:#f2eee4;max-width:900px;margin:0 0 26px}
+.company-band .company-line em{color:var(--gold)}
+.company-band .company-links{display:flex;gap:26px;flex-wrap:wrap}
+@media(max-width:720px){.company-band{padding:52px 6vw}}
+</style>
+<script>
+(function(){
+  var screen=document.getElementById('entryScreen');
+  var btn=document.getElementById('entryEnter');
+  if(!screen||!btn){document.body.classList.remove('entry-locked');return;}
+  function enter(){
+    screen.classList.add('gone');
+    document.body.classList.remove('entry-locked');
+    window.scrollTo(0,0);
+    setTimeout(function(){screen.remove();},650);
+    var shop=document.querySelector('#navigation a');
+    if(shop)shop.focus({preventScroll:true});
+  }
+  btn.addEventListener('click',enter);
+  btn.focus({preventScroll:true});
+})();
+</script>
 </body>
 </html>
