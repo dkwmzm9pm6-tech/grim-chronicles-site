@@ -652,9 +652,9 @@ body.entry-locked{overflow:hidden}
 @media(max-width:720px){.company-band{padding:52px 6vw}}
 /* === 2026-12-27 entry alive: kid-looking-away photo doors, living coin, book-opening enter === */
 .entry-screen{perspective:1500px}
-.entry-door{position:absolute;top:0;bottom:0;width:50.5%;overflow:hidden;background:#080908;z-index:1;will-change:transform}
-.entry-door-l{left:0;transform-origin:100% 50%}
-.entry-door-r{right:0;transform-origin:0 50%;z-index:2}
+.entry-door{position:absolute;top:0;bottom:0;width:50.5%;overflow:hidden;background:#080908;z-index:1;will-change:transform;backface-visibility:hidden}
+.entry-door-l{left:0;transform-origin:0 50%}
+.entry-door-r{right:0;transform-origin:100% 50%;z-index:2}
 .entry-door::after{content:'';position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(201,163,91,.55),transparent);z-index:3}
 .entry-door-l::after{right:0}
 .entry-door-r::after{left:0}
@@ -669,8 +669,8 @@ body.entry-locked{overflow:hidden}
 .entry-screen.opening .entry-door-r{animation:doorR 1.25s cubic-bezier(.72,0,.28,1) forwards}
 .entry-screen.opening .entry-inner{animation:innerOut .45s ease-in forwards}
 .entry-screen.opening .entry-flare{animation:flareRun 1.3s ease-out forwards}
-@keyframes doorL{0%{transform:rotateY(0deg);opacity:1}78%{opacity:1}100%{transform:rotateY(104deg);opacity:0}}
-@keyframes doorR{0%{transform:rotateY(0deg);opacity:1}78%{opacity:1}100%{transform:rotateY(-104deg);opacity:0}}
+@keyframes doorL{0%{transform:rotateY(0deg);opacity:1}78%{opacity:1}100%{transform:rotateY(-99deg);opacity:0}}
+@keyframes doorR{0%{transform:rotateY(0deg);opacity:1}78%{opacity:1}100%{transform:rotateY(99deg);opacity:0}}
 @keyframes innerOut{to{opacity:0;transform:translateY(12px) scale(.965)}}
 @keyframes flareRun{0%{opacity:0;transform:translateX(-50%) scaleX(.1)}32%{opacity:.95}68%{opacity:.75;transform:translateX(-50%) scaleX(1)}100%{opacity:0;transform:translateX(-50%) scaleX(1.7)}}
 /* living coin: water moving inside the glass + the lamp alive */
