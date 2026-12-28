@@ -1,1 +1,0 @@
-deploy lock live test v2 CLOBBER
