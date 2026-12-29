@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080908">
+  <meta name="robots" content="noindex">
+  <title>Connecting TikTok… | Grim Chronicles</title>
+  <link rel="icon" href="../../assets/favicon.webp" type="image/webp"><link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <style>
+    @font-face{font-family:Chronicle Serif;src:url('../../assets/fonts/chronicle-serif.ttf') format('truetype');font-weight:500;font-display:swap}
+    :root{--black:#080908;--panel:#10120f;--gold:#d3b16b;--bright:#eddbaf;--muted:#b8b5a9;--line:#b99b5c40;--serif:'Chronicle Serif',Georgia,serif;--sans:Arial,Helvetica,sans-serif;color-scheme:dark}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--black);color:#f2eee4;font:16px/1.6 var(--sans)}
+    main{max-width:620px;margin:0 auto;padding:70px 20px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+    h1{font-family:var(--serif);font-weight:500;font-size:28px;margin:0 0 10px;color:var(--bright)}
+    p{color:var(--muted)}
+    .err{color:#e88}
+    code{background:#151710;border:1px solid var(--line);border-radius:6px;padding:2px 7px;word-break:break-all;color:var(--bright)}
+    a{color:var(--gold)}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1 id="heading">Connecting your TikTok account…</h1>
+      <p id="message">Handing the sign-in code to the Grim Chronicles token service. This takes a few seconds — you will be sent back to the posting screen automatically.</p>
+      <p id="detail"></p>
+    </div>
+  </main>
+<script>
+"use strict";
+/* CONFIG — must match WORKER_BASE on /tiktok/. See DEMO-RUNBOOK.md. */
+const WORKER_BASE = "https://grim-tiktok.grimchronicles.workers.dev";
+
+const params = new URLSearchParams(location.search);
+const code = params.get("code");
+const returnedState = params.get("state");
+const err = params.get("error");
+const errDesc = params.get("error_description");
+const heading = document.getElementById("heading");
+const message = document.getElementById("message");
+const detail = document.getElementById("detail");
+
+function fail(title, text, extra) {
+  heading.textContent = title;
+  message.innerHTML = text;
+  message.className = "err";
+  if (extra) detail.innerHTML = extra;
+}
+
+(async () => {
+  if (err) {
+    fail("TikTok sign-in was not completed",
+      "TikTok returned an error: <code>" + err + "</code>" + (errDesc ? " — " + errDesc : "") +
+      '. <a href="../">Return to the posting screen</a> and try again.');
+    return;
+  }
+  if (!code) {
+    fail("No sign-in code arrived",
+      'TikTok did not send an authorization code to this page. <a href="../">Return to the posting screen</a> and start the sign-in again.');
+    return;
+  }
+  /* CSRF check: the state we sent (cookie set by the token service) must match. */
+  const cookieState = (document.cookie.match(/(?:^|;\s*)gc_tt_state=([^;]+)/) || [])[1];
+  if (cookieState && returnedState && decodeURIComponent(cookieState) !== returnedState) {
+    fail("Sign-in could not be verified",
+      'The sign-in state did not match, so the code was not used. <a href="../">Return to the posting screen</a> and try again.');
+    return;
+  }
+  try {
+    const res = await fetch(WORKER_BASE + "/auth/callback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: code, state: returnedState })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.access_token) {
+      throw new Error(data.error_description || data.error || ("HTTP " + res.status));
+    }
+    sessionStorage.setItem("gc_tiktok_session", JSON.stringify({
+      access_token: data.access_token,
+      open_id: data.open_id || null,
+      scope: data.scope || "",
+      expires_at: Date.now() + ((data.expires_in || 7200) * 1000) - 60000
+    }));
+    heading.textContent = "Connected.";
+    message.textContent = "Sending you to the posting screen…";
+    location.replace("../");
+  } catch (e) {
+    fail("The token service could not finish the sign-in",
+      "The code from TikTok could not be exchanged (" + e.message + "). If the token service is not deployed or configured yet, this is the expected result at this stage. " +
+      'The one-time code TikTok sent was: <code>' + code + '</code> — it expires quickly and cannot be reused once spent. <a href="../">Return to the posting screen</a>.');
+  }
+})();
+</script>
+</body>
+</html>
