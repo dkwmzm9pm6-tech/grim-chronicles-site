@@ -768,6 +768,88 @@ body.entry-locked .hero-photo-copy{opacity:0}
 .entry-screen,.page-front,.photo-backdrop,.door-veil,.entry-screen.leaving .entry-inner>*{transition:none!important}
 }
 </style>
+<style>
+/* ============================================================
+   2026-12-28 STYLE REFRESH — the look goes current (king ace:
+   "we look old school — update site"). Same dark/gold system:
+   bigger display type with gold-ruled kickers, modern product
+   cards, pill buttons, a slimmer header, a tightened footer,
+   bands and dialog in the same system. The motion system above
+   is untouched — this layer changes looks only. The entry
+   screen keeps its shipped styling (guarded below).
+   ============================================================ */
+/* type: gold-ruled kickers, bigger display headings */
+.eyebrow{font-size:11px;letter-spacing:.32em;font-weight:800}
+.section-heading .eyebrow::before,.company-band .eyebrow::before,.books-band .eyebrow::before{content:'';display:inline-block;width:30px;height:2px;background:var(--gold);vertical-align:middle;margin:0 14px 3px 0}
+.section-heading h2{font-size:clamp(58px,7.2vw,112px);line-height:.96;letter-spacing:-.03em}
+.section-heading>p{font-size:16px;line-height:1.65;max-width:340px}
+.hero-photo-name{font-family:var(--sans);font-weight:800;font-size:clamp(36px,5.2vw,68px);letter-spacing:.05em}
+.hero-photo-line{font-size:clamp(14px,1.7vw,18px);color:#ece4cf;letter-spacing:.05em}
+/* header: slimmer */
+.site-header,.site-header.compact{height:72px}
+.site-header.compact{height:60px}
+.brand-name{font-size:18px}
+/* buttons: one pill radius everywhere (entry keeps its shipped shape) */
+.button{border-radius:999px;min-height:56px;padding:16px 32px;letter-spacing:.16em}
+.entry-enter{border-radius:2px}
+.header-shop{border-radius:999px}
+.dialog-close{border-radius:999px;padding:10px 18px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+/* catalog tools: pill fields, kicker meta line */
+.search-label input,.sort-label select{border-radius:999px;padding:12px 18px}
+.catalog-meta p{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+/* product cards: larger imagery, hover lift, gold price accent */
+.product-grid{gap:58px 28px}
+.product-photo{aspect-ratio:4/5;border-radius:14px;padding:16px;border-color:rgba(233,223,192,.16);transition:background .5s,border-color .35s ease,box-shadow .45s var(--lux),transform .45s var(--lux)}
+@media(hover:hover){.product-photo:hover{transform:translateY(-4px);border-color:rgba(201,163,91,.5);box-shadow:0 26px 48px rgba(0,0,0,.45)}}
+@media(min-width:721px){.product-preview{left:12px;right:auto;bottom:12px;padding:8px 14px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.14em}}
+.product-info{padding:18px 2px 0;gap:6px 14px}
+.product-info .category{font-size:10px;letter-spacing:.22em}
+.product-info h3{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.price{color:var(--gold);font-size:16px;font-weight:800;letter-spacing:.02em;margin-top:2px}
+.product-buy{display:inline-flex;align-items:center;border:1px solid rgba(233,223,192,.32);border-radius:999px;padding:10px 18px;margin-top:10px;font-size:11px}
+.product-buy:hover{background:var(--gold);color:#0c0b08;border-color:var(--gold)}
+/* company band: bold modern statement, serif-italic gold accent kept */
+.company-band{padding:88px 6vw}
+.company-band .company-line{font-family:var(--sans);font-weight:800;font-size:clamp(27px,3.6vw,46px);line-height:1.14;letter-spacing:-.022em;max-width:880px}
+.company-band .company-line em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
+.company-links{gap:12px}
+.company-links a{border:1px solid rgba(233,223,192,.3);border-radius:999px;padding:11px 20px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.company-links a:hover{border-color:var(--gold);color:var(--gold)}
+/* books band: same system, bigger */
+.books-band h2{font-size:clamp(54px,6.4vw,100px);line-height:.98;letter-spacing:-.03em}
+.books-band>p:not(.eyebrow){color:#b8b2a4;font-size:16px;line-height:1.65;max-width:600px}
+/* footer: tightened, same type system */
+.site-footer{padding-top:76px;padding-bottom:32px}
+.footer-main{margin-bottom:52px}
+.footer-main h3{font-size:11px;letter-spacing:.26em;font-weight:800;margin-bottom:20px}
+.footer-main a{font-size:14px}
+.footer-brand p{font-size:12px;font-weight:700;letter-spacing:.24em}
+.footer-bottom{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+/* dialog: matches the system (its motion is unchanged) */
+#product-dialog{border-radius:18px}
+.dialog-copy h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em}
+#dialog-price{font-size:20px;letter-spacing:.02em}
+.side-books-tab{border-radius:10px 0 0 10px}
+@media (prefers-reduced-motion:reduce){.product-photo{transition:none}}
+@media(max-width:720px){
+html{scroll-padding-top:76px}
+.site-header,.site-header.compact{height:64px}
+.site-header nav{top:64px;height:calc(100dvh - 64px)}
+.brand-mark{width:38px;height:38px}
+.brand-name{font-size:14px}
+.section-heading h2{font-size:46px;line-height:1}
+.hero-photo-name{font-size:34px}
+.product-grid{gap:36px 14px}
+.product-photo{padding:10px;border-radius:12px}
+.product-info h3{font-size:17px}
+.price{font-size:15px}
+.product-buy{padding:9px 14px;min-height:38px}
+.company-band{padding:64px 6vw}
+.company-band .company-line{font-size:26px}
+.books-band h2{font-size:46px}
+.site-footer{padding-top:56px}
+}
+</style>
 <script>
 (function(){
   var screen=document.getElementById('entryScreen');
