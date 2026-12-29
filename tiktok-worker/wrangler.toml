@@ -1,0 +1,11 @@
+# Grim Chronicles — TikTok token service (Cloudflare Worker)
+# Deploy:  wrangler deploy
+# Secrets (NEVER commit these; sandbox values go in at the sandbox step):
+#   wrangler secret put TIKTOK_CLIENT_KEY
+#   wrangler secret put TIKTOK_CLIENT_SECRET
+# After deploy, set WORKER_BASE in the site's /tiktok/ pages to this
+# worker's origin: https://grim-tiktok.<account-subdomain>.workers.dev
+name = "grim-tiktok"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
