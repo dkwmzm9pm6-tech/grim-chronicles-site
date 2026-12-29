@@ -303,7 +303,7 @@ function renderCatalog(){
     const article=document.createElement('article');article.className='product-card';
     const button=document.createElement('button');button.type='button';button.className='product-photo';button.setAttribute('aria-label',`View ${product.name} details`);
     const img=document.createElement('img');const imgUrl=imageUrl(product);img.onerror=()=>{if(img.dataset.retry||imgUrl.startsWith('data:'))return;img.dataset.retry='1';setTimeout(()=>{img.src=imgUrl+'?retry=1';},600);};img.src=imgUrl;img.alt=`Official CHRONICLES ${product.name}`;img.width=1000;img.height=1000;img.loading='lazy';
-    button.append(img);button.addEventListener('click',()=>openProduct(product,button));if(product.colors&&product.colors.length>1&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){const altImg=product.colors[1].image;const pre=new Image();pre.src=altImg;const swapIn=()=>{img.src=altImg;};const swapOut=()=>{img.src=imgUrl;};button.addEventListener('mouseenter',swapIn);button.addEventListener('mouseleave',swapOut);button.addEventListener('focus',swapIn);button.addEventListener('blur',swapOut);}
+    button.append(img);button.addEventListener('click',()=>openProduct(product,button));if(product.colors&&product.colors.length>1){const altImg=product.colors[1].image;const pre=new Image();pre.src=altImg;const swapIn=()=>{img.src=altImg;};const swapOut=()=>{img.src=imgUrl;};button.addEventListener('mouseenter',swapIn);button.addEventListener('mouseleave',swapOut);button.addEventListener('focus',swapIn);button.addEventListener('blur',swapOut);}
     const info=document.createElement('div');info.className='product-info';
     if(product.colors&&product.colors.length>1){const dots=document.createElement('div');dots.className='card-dots';dots.setAttribute('aria-hidden','true');for(const c of product.colors){const d=document.createElement('i');d.style.background=c.hex;dots.append(d);}info.append(dots);}
     if(product.badge){const badge=document.createElement('p');badge.className='card-badge';badge.textContent=product.badge;info.append(badge);}
@@ -375,7 +375,7 @@ function renderGames(){
     const button=document.createElement('button');button.type='button';button.className='product-photo';button.setAttribute('aria-label',`View ${product.name} details`);
     if(product.frame)button.style.aspectRatio=product.frame;
     const img=document.createElement('img');const imgUrl=imageUrl(product);img.onerror=()=>{if(img.dataset.retry||imgUrl.startsWith('data:'))return;img.dataset.retry='1';setTimeout(()=>{img.src=imgUrl+'?retry=1';},600);};img.src=imgUrl;img.alt=`Grim Chronicles ${product.name}`;img.width=1000;img.height=1000;img.loading='lazy';
-    button.append(img);button.addEventListener('click',()=>openProduct(product,button));if(product.colors&&product.colors.length>1&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){const altImg=product.colors[1].image;const pre=new Image();pre.src=altImg;const swapIn=()=>{img.src=altImg;};const swapOut=()=>{img.src=imgUrl;};button.addEventListener('mouseenter',swapIn);button.addEventListener('mouseleave',swapOut);button.addEventListener('focus',swapIn);button.addEventListener('blur',swapOut);}
+    button.append(img);button.addEventListener('click',()=>openProduct(product,button));if(product.colors&&product.colors.length>1){const altImg=product.colors[1].image;const pre=new Image();pre.src=altImg;const swapIn=()=>{img.src=altImg;};const swapOut=()=>{img.src=imgUrl;};button.addEventListener('mouseenter',swapIn);button.addEventListener('mouseleave',swapOut);button.addEventListener('focus',swapIn);button.addEventListener('blur',swapOut);}
     const info=document.createElement('div');info.className='product-info';
     if(product.badge){const badge=document.createElement('p');badge.className='card-badge';badge.textContent=product.badge;info.append(badge);}
     const title=document.createElement('h3');title.textContent=product.name;
@@ -1025,9 +1025,10 @@ html{scroll-padding-top:76px}
    then a bare gold status line (JUST IN — text only, no sticker, no
    box, the one accent in the line) above the name; the category line is
    demoted to a muted line under the name and gains the color count.
-   (3) IMAGE ROLLOVER — on fine pointers the photo swaps to the second
-   colorway on hover/focus and back on leave/blur (guarded on
-   product.colors, so games and single-color pieces never swap). === */
+   (3) IMAGE ROLLOVER — the photo swaps to the second colorway on
+   hover/focus and back on leave/blur (mouse/touch-safe events only;
+   guarded on product.colors, so games and single-color pieces
+   never swap). === */
 .product-photo{border:0;border-radius:0;background:#131511}
 .card-dots{display:flex;gap:6px;align-items:center;grid-column:1/-1;margin-top:1px}
 .card-dots i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(244,241,234,.38);display:block;flex:none}
