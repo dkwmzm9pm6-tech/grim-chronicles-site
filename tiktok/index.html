@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080908">
+  <meta name="description" content="Grim Chronicles — post original Grim Chronicles videos to the Grim Chronicles TikTok account.">
+  <title>Post to TikTok | Grim Chronicles</title>
+  <link rel="icon" href="../assets/favicon.webp" type="image/webp"><link rel="icon" type="image/png" href="../assets/favicon.png">
+  <style>
+    @font-face{font-family:Chronicle Serif;src:url('../assets/fonts/chronicle-serif.ttf') format('truetype');font-weight:500;font-display:swap}
+    :root{--black:#080908;--panel:#10120f;--panel2:#151710;--gold:#d3b16b;--bright:#eddbaf;--muted:#b8b5a9;--line:#b99b5c40;--serif:'Chronicle Serif',Georgia,serif;--sans:Arial,Helvetica,sans-serif;color-scheme:dark}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--black);color:#f2eee4;font:16px/1.6 var(--sans)}
+    a{color:var(--gold)}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    :focus-visible{outline:2px solid var(--bright);outline-offset:3px}
+    .announcement{background:var(--panel2);border-bottom:1px solid var(--line);color:var(--gold);font-size:11px;letter-spacing:.24em;text-align:center;padding:10px 16px;text-transform:uppercase}
+    header.site{padding:22px 5vw 6px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    header.site .brand{font-family:var(--serif);font-size:26px;letter-spacing:.06em;color:var(--bright)}
+    header.site nav a{font-size:13px;color:var(--muted);text-decoration:none}
+    header.site nav a:hover{color:var(--gold)}
+    main{max-width:680px;margin:0 auto;padding:28px 20px 70px}
+    .eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin:0 0 10px}
+    h1{font-family:var(--serif);font-weight:500;font-size:38px;line-height:1.15;margin:0 0 10px}
+    .lede{color:var(--muted);margin:0 0 28px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 20px}
+    .card h2{font-family:var(--serif);font-weight:500;font-size:21px;margin:0 0 12px;color:var(--bright)}
+    .btn{display:inline-block;background:var(--gold);color:#080908;border:1px solid var(--gold);border-radius:999px;padding:12px 26px;font-size:14px;letter-spacing:.05em;text-decoration:none}
+    .btn:hover{background:var(--bright)}
+    .btn[disabled]{opacity:.38;cursor:not-allowed}
+    .btn.ghost{background:transparent;color:var(--bright)}
+    .creator{display:flex;align-items:center;gap:14px}
+    .creator img{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);object-fit:cover;background:var(--panel2)}
+    .creator .nick{font-size:18px;color:#f2eee4}
+    .creator .user{color:var(--muted);font-size:14px}
+    label.field{display:block;margin:0 0 16px}
+    label.field span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 7px}
+    input[type=file]{width:100%;color:var(--muted)}
+    textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:#f2eee4;padding:11px 12px}
+    textarea{min-height:84px;resize:vertical}
+    .count{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+    video{width:100%;max-height:420px;border-radius:10px;background:#000;margin-top:10px}
+    .toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #b99b5c22}
+    .toggle:last-child{border-bottom:0}
+    .toggle .t{font-size:15px}
+    .toggle .d{font-size:13px;color:var(--muted)}
+    .switch{position:relative;width:48px;height:27px;flex-shrink:0}
+    .switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer}
+    .switch .track{position:absolute;inset:0;background:#2a2c24;border:1px solid var(--line);border-radius:999px;transition:background .2s;pointer-events:none}
+    .switch .track:after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#8f8c7f;transition:transform .2s,background .2s}
+    .switch input:checked + .track{background:#6d5626}
+    .switch input:checked + .track:after{transform:translateX(21px);background:var(--gold)}
+    .switch input:disabled{cursor:not-allowed}
+    .switch input:disabled + .track{opacity:.35}
+    .radios{display:none;margin:6px 0 2px;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:9px}
+    .radios.open{display:block}
+    .radios label{display:flex;gap:9px;align-items:flex-start;padding:6px 0;cursor:pointer}
+    .radios .d{font-size:13px;color:var(--muted)}
+    .consent{font-size:14px;color:var(--muted);margin:16px 0}
+    .status{font-size:14px;margin-top:14px;min-height:22px}
+    .status.err{color:#e88}
+    .status.ok{color:var(--gold)}
+    .fineprint{font-size:12.5px;color:var(--muted)}
+    .hidden{display:none !important}
+    footer{border-top:1px solid var(--line);padding:26px 5vw;color:var(--muted);font-size:13px;display:flex;gap:22px;flex-wrap:wrap}
+    footer a{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="announcement">True Stories · Nothing Made Up</div>
+  <header class="site">
+    <div class="brand">GRIM CHRONICLES</div>
+    <nav><a href="../">← Back to grimchroniclesofficial.com</a></nav>
+  </header>
+  <main>
+    <p class="eyebrow">Grim Chronicles · Publishing</p>
+    <h1>Post to TikTok</h1>
+    <p class="lede">Sign in with TikTok, review the finished video, choose the settings yourself, and publish it to the connected Grim Chronicles account. Nothing is sent until you press Publish.</p>
+
+    <!-- Step 1: sign in -->
+    <section class="card" id="signin-card">
+      <h2>1 · Connect the TikTok account</h2>
+      <p class="fineprint" style="margin:0 0 16px">You will be sent to TikTok to approve access for the Grim Chronicles app. TikTok shows you exactly what is being approved before anything is connected.</p>
+      <a class="btn" id="login-btn" href="#">Sign in with TikTok</a>
+      <div class="status err" id="signin-status"></div>
+    </section>
+
+    <!-- Step 2: posting screen -->
+    <section class="card hidden" id="post-card">
+      <h2>2 · Review &amp; post</h2>
+      <div class="creator" style="margin-bottom:18px">
+        <img id="creator-avatar" alt="Connected account avatar">
+        <div>
+          <div class="nick" id="creator-nickname">—</div>
+          <div class="user" id="creator-username">—</div>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Video file</span>
+        <input type="file" id="video-file" accept="video/*">
+        <video id="video-preview" class="hidden" controls playsinline></video>
+      </label>
+
+      <label class="field">
+        <span>Title</span>
+        <textarea id="video-title" maxlength="2200" placeholder="Write the post title — you can edit everything before posting"></textarea>
+        <div class="count"><span id="title-count">0</span> / 2200</div>
+      </label>
+
+      <label class="field">
+        <span>Who can watch this video</span>
+        <select id="privacy-select">
+          <option value="" selected>Select privacy level</option>
+        </select>
+      </label>
+
+      <div class="toggle">
+        <div><div class="t">Allow comments</div></div>
+        <label class="switch"><input type="checkbox" id="opt-comment"><span class="track"></span></label>
+      </div>
+      <div class="toggle">
+        <div><div class="t">Allow Duet</div></div>
+        <label class="switch"><input type="checkbox" id="opt-duet"><span class="track"></span></label>
+      </div>
+      <div class="toggle">
+        <div><div class="t">Allow Stitch</div></div>
+        <label class="switch"><input type="checkbox" id="opt-stitch"><span class="track"></span></label>
+      </div>
+
+      <div class="toggle" style="margin-top:6px">
+        <div>
+          <div class="t">Disclose commercial content</div>
+          <div class="d">Turn on if this post promotes a brand, product or service.</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="opt-disclosure"><span class="track"></span></label>
+      </div>
+      <div class="radios" id="brand-radios">
+        <label><input type="radio" name="brand-kind" value="organic">
+          <span><strong>Your brand</strong><br><span class="d">You are promoting yourself or your own business. This post will be classified as brand-organic.</span></span></label>
+        <label><input type="radio" name="brand-kind" value="content">
+          <span><strong>Branded content</strong><br><span class="d">You are promoting another brand or a third party. This post will be labelled paid partnership and cannot be posted as “Only me”.</span></span></label>
+      </div>
+
+      <p class="consent" id="consent-line">By posting, you agree to TikTok's Music Usage Confirmation</p>
+
+      <button class="btn" id="publish-btn" disabled>Publish to TikTok</button>
+      <div class="status" id="publish-status"></div>
+      <p class="fineprint" id="publish-hint">Choose a video and a privacy level to enable Publish.</p>
+    </section>
+  </main>
+  <footer>
+    <span>© Grim Chronicles</span>
+    <a href="../privacy-policy/">Privacy Policy</a>
+    <a href="../terms/">Terms of Service</a>
+  </footer>
+
+<script>
+"use strict";
+/* CONFIG — set this to the deployed token-service (Cloudflare Worker) origin.
+   Until the worker is deployed and the TikTok client key/secret are placed in
+   its environment, sign-in and posting will report "service not configured".
+   That is the correct, expected behaviour at this stage. */
+const WORKER_BASE = "https://grim-tiktok.grimchronicles.workers.dev";
+
+const $ = id => document.getElementById(id);
+const state = { token: null, openId: null, creator: null, publishId: null, pollTimer: null };
+
+$("login-btn").href = WORKER_BASE + "/auth/login";
+
+/* ---------- session ---------- */
+function loadSession() {
+  try {
+    const raw = sessionStorage.getItem("gc_tiktok_session");
+    if (!raw) return false;
+    const s = JSON.parse(raw);
+    if (!s.access_token || (s.expires_at && Date.now() > s.expires_at)) return false;
+    state.token = s.access_token; state.openId = s.open_id || null;
+    return true;
+  } catch { return false; }
+}
+
+/* ---------- creator info ---------- */
+async function loadCreator() {
+  const res = await fetch(WORKER_BASE + "/creator-info", {
+    headers: { "Authorization": "Bearer " + state.token }
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error_description || data.error || ("HTTP " + res.status));
+  const c = data.data || data;
+  state.creator = c;
+  $("creator-avatar").src = c.creator_avatar_url || "";
+  $("creator-nickname").textContent = c.creator_nickname || c.creator_username || "Connected account";
+  $("creator-username").textContent = c.creator_username ? "@" + c.creator_username : "";
+  const sel = $("privacy-select");
+  sel.length = 1; // keep only the placeholder — NO default privacy is selected
+  const labels = { PUBLIC_TO_EVERYONE: "Everyone", MUTUAL_FOLLOW_FRIENDS: "Friends", FOLLOWER_OF_CREATOR: "Followers", SELF_ONLY: "Only me" };
+  (c.privacy_level_options || []).forEach(v => {
+    const o = document.createElement("option");
+    o.value = v; o.textContent = labels[v] || v;
+    sel.appendChild(o);
+  });
+  // Toggles start OFF. Grey out any interaction the creator disabled in TikTok.
+  if (c.comment_disabled) { $("opt-comment").disabled = true; }
+  if (c.duet_disabled) { $("opt-duet").disabled = true; }
+  if (c.stitch_disabled) { $("opt-stitch").disabled = true; }
+  $("signin-card").classList.add("hidden");
+  $("post-card").classList.remove("hidden");
+}
+
+/* ---------- form state ---------- */
+function brandKind() {
+  const r = document.querySelector('input[name="brand-kind"]:checked');
+  return r ? r.value : null;
+}
+function refreshConsent() {
+  $("consent-line").textContent = (brandKind() === "content")
+    ? "By posting, you agree to TikTok's Branded Content Policy and TikTok's Music Usage Confirmation"
+    : "By posting, you agree to TikTok's Music Usage Confirmation";
+}
+function refreshPublish() {
+  const hasVideo = $("video-file").files && $("video-file").files.length > 0;
+  const hasPrivacy = $("privacy-select").value !== "";
+  const disclosureOk = !$("opt-disclosure").checked || brandKind() !== null;
+  const brandedPrivate = brandKind() === "content" && $("privacy-select").value === "SELF_ONLY";
+  const ok = hasVideo && hasPrivacy && disclosureOk && !brandedPrivate;
+  $("publish-btn").disabled = !ok;
+  $("publish-hint").textContent = brandedPrivate
+    ? "Branded content cannot be posted as “Only me” — pick another privacy level."
+    : (!disclosureOk ? "Pick “Your brand” or “Branded content” to finish the disclosure."
+    : (ok ? "Ready — pressing Publish sends this video to TikTok with the settings above."
+         : "Choose a video and a privacy level to enable Publish."));
+}
+$("video-file").addEventListener("change", () => {
+  const f = $("video-file").files[0];
+  const v = $("video-preview");
+  if (f) { v.src = URL.createObjectURL(f); v.classList.remove("hidden"); }
+  else { v.classList.add("hidden"); v.removeAttribute("src"); }
+  refreshPublish();
+});
+$("video-title").addEventListener("input", () => { $("title-count").textContent = $("video-title").value.length; });
+$("privacy-select").addEventListener("change", refreshPublish);
+$("opt-disclosure").addEventListener("change", () => {
+  $("brand-radios").classList.toggle("open", $("opt-disclosure").checked);
+  refreshConsent(); refreshPublish();
+});
+document.querySelectorAll('input[name="brand-kind"]').forEach(r =>
+  r.addEventListener("change", () => { refreshConsent(); refreshPublish(); }));
+
+/* ---------- publish ---------- */
+$("publish-btn").addEventListener("click", async () => {
+  const btn = $("publish-btn"), st = $("publish-status");
+  btn.disabled = true; st.className = "status"; st.textContent = "Sending to TikTok…";
+  const fd = new FormData();
+  fd.append("video", $("video-file").files[0]);
+  fd.append("title", $("video-title").value);
+  fd.append("privacy_level", $("privacy-select").value);
+  fd.append("disable_comment", String(!$("opt-comment").checked));
+  fd.append("disable_duet", String(!$("opt-duet").checked));
+  fd.append("disable_stitch", String(!$("opt-stitch").checked));
+  fd.append("brand_organic_toggle", String(brandKind() === "organic"));
+  fd.append("brand_content_toggle", String(brandKind() === "content"));
+  try {
+    const res = await fetch(WORKER_BASE + "/publish", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + state.token },
+      body: fd
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error_description || data.error || ("HTTP " + res.status));
+    state.publishId = data.publish_id;
+    st.textContent = "Uploaded — TikTok is processing the post…";
+    pollStatus();
+  } catch (e) {
+    st.className = "status err"; st.textContent = "Publish failed: " + e.message;
+    btn.disabled = false; refreshPublish();
+  }
+});
+async function pollStatus() {
+  const st = $("publish-status");
+  try {
+    const res = await fetch(WORKER_BASE + "/publish/status?publish_id=" + encodeURIComponent(state.publishId), {
+      headers: { "Authorization": "Bearer " + state.token }
+    });
+    const data = await res.json().catch(() => ({}));
+    const s = (data.data && data.data.status) || data.status || "";
+    if (s === "PUBLISH_COMPLETE") {
+      st.className = "status ok"; st.textContent = "Published — the post is complete on TikTok.";
+    } else if (s === "FAILED") {
+      st.className = "status err";
+      st.textContent = "TikTok reported the post as failed" + ((data.data && data.data.fail_reason) ? ": " + data.data.fail_reason : ".");
+    } else {
+      st.textContent = "TikTok is still processing (" + (s || "…") + ") — checking again…";
+      state.pollTimer = setTimeout(pollStatus, 5000);
+    }
+  } catch (e) {
+    st.className = "status err"; st.textContent = "Status check failed: " + e.message;
+  }
+}
+
+/* ---------- boot ---------- */
+(async () => {
+  const authError = new URLSearchParams(location.search).get("auth_error");
+  if (authError === "server_not_configured") {
+    $("signin-status").textContent = "The token service is not configured yet (TikTok client key/secret not placed). This is expected until the sandbox step in the runbook is done.";
+  }
+  if (loadSession()) {
+    try { await loadCreator(); }
+    catch (e) {
+      sessionStorage.removeItem("gc_tiktok_session");
+      $("signin-status").textContent = "The saved sign-in could not be used (" + e.message + "). Please sign in again.";
+    }
+  }
+})();
+</script>
+</body>
+</html>
