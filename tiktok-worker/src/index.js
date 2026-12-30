@@ -135,7 +135,11 @@ export default {
       const file = form.get("video");
       const buf = await file.arrayBuffer(); // demo-sized files; Workers free memory is 128 MB
       const size = buf.byteLength;
-      const chunkSize = size <= CHUNK ? size : CHUNK;
+      // TikTok rule: a file of 64 MB or less uploads as ONE chunk
+      // (chunk_size == video_size, total_chunk_count == 1). Multi-chunk
+      // counts on smaller files are rejected ("total chunk count is invalid").
+      const SINGLE_CHUNK_MAX = 64 * 1024 * 1024;
+      const chunkSize = size <= SINGLE_CHUNK_MAX ? size : CHUNK;
       const totalChunks = Math.max(1, Math.ceil(size / chunkSize));
       const init = await tiktokJSON("/v2/post/publish/video/init/", token, {
         post_info: {
